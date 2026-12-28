@@ -12,6 +12,7 @@ Rust · axum · SQLite · ONNX Runtime · WebAssembly · Docker
 
 - Finds a card from the number printed on it, or from a photo.
 - Reads photos with small vision models: card corners, printed number, artwork, rarity and edition.
+- The edition model (1st Edition or not) scored 98.8% on 1,189 photos of real cards, in 5-fold cross-validation grouped by card name ([record](models/edition.json)).
 - Files each copy under its set and tracks progress per set.
 - Keeps card data and pictures on disk, so it works offline, and backs up daily.
 - Can list spare copies on eBay ([setup](docs/ebay.md)).
