@@ -4,7 +4,9 @@ A self-hosted web app that catalogues a Yu-Gi-Oh card collection and reads cards
 
 Rust · axum · SQLite · ONNX Runtime · WebAssembly · Docker
 
-![Iris](docs/screenshot.png)
+![A set page in Iris, with collected cards in colour and missing ones greyed out](docs/screenshot.png)
+
+![The collections page, with progress for each set](docs/screenshot-collections.png)
 
 ## What it does
 
