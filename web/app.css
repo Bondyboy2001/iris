@@ -1,0 +1,970 @@
+/* Bricolage Grotesque, served by Iris itself: one variable file per alphabet covers weights 400 to 800. */
+@font-face {
+  font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url("/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url("/fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  color-scheme: light dark;
+  /* Neutral greys and one accent, as in Orchid (light) and Rose (dark). Violet, from the iris in the logo, is what's
+     chosen, how far along something is and the one thing to press; green is finished. The page is a grey desk and
+     things sit on it as filled cards: nothing is outlined. The dark palette below follows the system. */
+  --bg: #e9ecec;
+  --surface: #fff;
+  /* Anything floating over the page: menus, pop-ups, the note at the foot. */
+  --menu: #fff;
+  --ink: #171a1b;
+  --mute: #50595d;
+  --faint: #b9c1c4;
+  --line: rgba(20, 35, 40, .1);
+  /* A quiet fill for buttons and boxes, and the same pointed at. */
+  --soft: rgba(20, 35, 40, .075);
+  --soft-hover: rgba(20, 35, 40, .13);
+  --iris: #6d3fd1;
+  --iris-hover: #5c30bb;
+  --iris-ink: #5a2fb8;
+  --iris-soft: #dfd5f7;
+  --on-iris: #fff;
+  --leaf: #1a7f4b;
+  --error: #c4281c;
+  --scrim: rgba(20, 30, 35, .4);
+  --shadow-card: 0 0 0 .5px rgba(20, 30, 35, .08), 0 2px 8px -2px rgba(20, 30, 35, .14);
+  --shadow-lift: 0 2px 4px rgba(20, 30, 35, .1), 0 12px 24px -6px rgba(20, 30, 35, .3);
+  --shadow-pop: 0 0 0 .5px rgba(20, 30, 35, .14), 0 24px 64px rgba(20, 30, 35, .28);
+  /* The outline of a space with nothing in it yet, and the line between rows of a list. */
+  --dashed: 2px dashed var(--faint);
+  --rule: 1px solid var(--line);
+  --radius: 14px;
+  /* Line icons: one button size and one drawing size across the site (badges on cards excepted). */
+  --icon-btn: 44px;
+  --icon: 22px;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14.5 6l-6 6 6 6' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --font: "Bricolage Grotesque", "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans JP", "Noto Sans KR", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14151b;
+    --surface: #1e2029;
+    --menu: #23252f;
+    --ink: #f2f2f6;
+    --mute: #a4a8b7;
+    --faint: #4a4e5e;
+    --line: rgba(205, 212, 255, .1);
+    --soft: rgba(205, 212, 255, .08);
+    --soft-hover: rgba(205, 212, 255, .14);
+    --iris: #b79cff;
+    --iris-hover: #c9b4ff;
+    --iris-ink: #cdbaff;
+    --iris-soft: #393358;
+    --on-iris: #1a1233;
+    --leaf: #4fd1a1;
+    --error: #ff8a7c;
+    --scrim: rgba(8, 9, 13, .62);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 12px -3px rgba(0, 0, 0, .4);
+    --shadow-lift: 0 2px 4px rgba(0, 0, 0, .3), 0 14px 28px -6px rgba(0, 0, 0, .65);
+    --shadow-pop: 0 0 0 .5px rgba(205, 212, 255, .14), 0 28px 70px -12px rgba(4, 5, 10, .75);
+  }
+}
+::selection { background: color-mix(in srgb, var(--iris) 30%, transparent); }
+
+* { box-sizing: border-box; }
+html { font-size: 112.5%; }
+html, body { background: var(--bg); }
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; margin: 0; font: 500 1rem/1.45 var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+button { font: inherit; }
+::placeholder { color: var(--mute); opacity: 1; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--iris); outline-offset: 3px; }
+
+#app { width: 100%; max-width: 1200px; margin: 0 auto; padding: 36px 44px 56px; }
+
+/* Things you press: filled, a shade deeper under the pointer, and they give a little when pressed. */
+.btn, .row, .slot { transition: transform .12s ease-out, box-shadow .12s ease-out, background-color .12s ease-out; }
+.btn svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.btn:active { transform: scale(.97); }
+.row:active { transform: scale(.99); }
+@media (hover: hover) { .row:hover { box-shadow: var(--shadow-lift); } }
+
+/* Number box: a filled box; edged in violet while you're typing in it. */
+.entry { position: relative; display: flex; align-items: center; gap: 16px; }
+.entry input {
+  flex: 1; min-width: 0; padding: 12px 18px; font: 700 1.25rem/1.3 var(--font); text-align: center;
+  color: var(--ink); background: var(--surface); border: 2px solid transparent; border-radius: var(--radius); box-shadow: var(--shadow-card); caret-color: var(--iris);
+}
+.entry input::placeholder { color: var(--mute); font-weight: 500; opacity: 1; }
+.entry input:focus, .entry input:focus-visible { outline: none; border-color: var(--iris); }
+/* Quick add's camera button sits inside the box at its end (its text is kept clear of it below, with the box's size). */
+.entry .scan { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: var(--mute); }
+.entry .scan:hover { color: var(--ink); }
+.entry .scan:disabled { cursor: progress; animation: scan-pulse 1s ease-in-out infinite alternate; }
+@keyframes scan-pulse { to { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .entry .scan:disabled { animation: none; opacity: .5; } }
+.message { min-height: 1.45em; margin: 14px 0 0; }
+.message.error { color: var(--error); font-weight: 700; }
+
+/* Buttons: a quiet fill for the alternative, violet for the thing to press. */
+.btn {
+  display: inline-flex; justify-content: center; align-items: center; gap: 12px; width: auto; padding: 10px 20px; align-self: center;
+  background: var(--soft); border: 0; border-radius: 12px;
+  font-size: 1rem; font-weight: 700; line-height: 1.45; text-align: center; text-decoration: none; white-space: nowrap; cursor: pointer;
+}
+.btn.primary { background: var(--iris); color: var(--on-iris); }
+@media (hover: hover) {
+  .btn:hover { background: var(--soft-hover); }
+  .btn.primary:hover { background: var(--iris-hover); }
+}
+/* Nothing ticked yet: nothing to press. */
+.btn.primary.none { background: var(--soft); color: var(--mute); transform: none; cursor: default; }
+
+/* Rarities to tick: an open list split by hairlines. */
+.ed-switch { margin-bottom: 14px; }
+.checklist { display: flex; flex-direction: column; width: 100%; margin-bottom: 24px; }
+.match .put { width: 100%; }
+/* "Not this one": a quiet text button under "Put it in", the tap-sized way out of a wrong match. */
+.not-this {
+  display: block; width: 100%; min-height: 44px; margin-top: 8px; padding: 10px; background: none; border: 0; border-radius: 12px;
+  font-size: 0.9375rem; font-weight: 700; color: var(--mute); cursor: pointer;
+}
+.not-this:hover { color: var(--ink); background: var(--soft); }
+.check-row {
+  display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px 2px;
+  background: none; color: var(--ink); border: 0; border-radius: 0;
+  font-size: 1rem; font-weight: 700; text-align: left; cursor: pointer;
+}
+.check-row + .check-row { border-top: var(--rule); }
+.check-row .n { margin-left: auto; font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--mute); }
+.tick { position: relative; flex: none; width: 22px; height: 22px; border: 2px solid var(--faint); border-radius: 7px; background: var(--surface); }
+.check-row[aria-checked="true"] .tick, .ed-tile[aria-checked="true"] .tick { background: var(--iris); border-color: var(--iris); }
+.check-row[aria-checked="true"] .tick::after, .ed-tile[aria-checked="true"] .tick::after {
+  content: ""; position: absolute; inset: 0; background: var(--on-iris);
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.25 6.5 11.25 12.5 4.75' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  -webkit-mask: var(--check) center / 14px no-repeat; mask: var(--check) center / 14px no-repeat;
+}
+/* Read off a photo: each rarity, and the 1st Edition the card says, filled to how likely it is, like a set's progress. */
+.checklist.odds .check-row, .ed-tile {
+  position: relative; isolation: isolate; padding-left: 10px; padding-right: 10px; border-radius: 10px;
+}
+.checklist.odds .check-row + .check-row { border-top: 0; margin-top: 4px; }
+.checklist.odds .check-row::before, .ed-tile::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 10px;
+  background: linear-gradient(90deg, var(--iris-soft) calc(var(--p, 0) * 100%), var(--soft) 0);
+}
+.check-row .pct, .ed-tile .pct { margin-left: auto; font-size: 0.875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.check-row .n + .pct { margin-left: 10px; }
+/* Side by side when "1st Edition" and its % fit; one above the other, like the rarity rows, when they don't. */
+.ed-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 4px 6px; }
+.ed-tile {
+  display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 8px; border: 0;
+  background: none; color: var(--ink); font-size: 0.9375rem; font-weight: 700; text-align: left; cursor: pointer;
+}
+.ed-tile .name { white-space: nowrap; }
+
+/* A collection's edition, after its name */
+.ed-tag { margin-left: 10px; font-size: .8em; font-weight: 600; color: var(--mute); white-space: nowrap; }
+.row .ed-tag { display: block; margin: 0; font-size: 0.8125rem; line-height: 1.3; color: color-mix(in srgb, var(--ink) 78%, transparent); }
+
+/* Progress bars: a quiet track that fills with violet, and turns green when there's nothing left to find. */
+.bar { display: block; height: 14px; border-radius: 99px; background: var(--soft-hover); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--iris); border-radius: 99px; }
+.bar.done i { background: var(--leaf); }
+
+/* A card with no picture: its name, in whatever frame the picture would have had. */
+.nopic {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 6px;
+  background: var(--soft);
+  text-align: center; font-size: 0.8125rem; font-weight: 700; line-height: 1.25; overflow: hidden; overflow-wrap: anywhere;
+}
+
+/* Collections */
+.c-head { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 26px; }
+.c-head h1, .guide h1 { margin: 0; font-size: 2.75rem; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.overall { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; margin-bottom: 48px; }
+.overall .pct { font-size: 2rem; font-weight: 800; letter-spacing: -.02em; text-align: right; font-variant-numeric: tabular-nums; }
+.lang { margin-bottom: 44px; }
+.lang h2 { margin: 0 0 8px; font-size: 1.5rem; font-weight: 800; letter-spacing: -.01em; }
+.lang h2 a { display: inline-block; line-height: 44px; text-decoration: none; }
+.lang h2 a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; text-decoration-color: var(--iris); }
+.r-tabs.ed-tabs { margin: 0 0 16px; }
+.c-head:has(.c-crumbs) { margin-bottom: 30px; }
+.c-head .c-crumbs h1 { font: inherit; letter-spacing: 0; }
+.c-crumbs > h1::before { content: "/"; margin-right: 8px; color: var(--faint); }
+/* Each collection's row has its progress along its foot: violet, and green once the set's complete. */
+.rows { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin: 0; padding: 0; list-style: none; }
+.row {
+  display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; grid-template-areas: "cover name count" "cover code count"; gap: 0 14px; align-items: center;
+  height: 100%; padding: 10px 18px 10px 12px; box-shadow: var(--shadow-card); border-radius: var(--radius); text-decoration: none;
+  position: relative; overflow: hidden; background: var(--surface);
+}
+.row::after { content: ""; position: absolute; inset: auto 0 0; height: 4px;
+  background: linear-gradient(90deg, var(--iris) calc(var(--p, 0) * 100%), var(--soft) 0); }
+.row.done::after { background: var(--leaf); }
+.row .cover { grid-area: cover; display: flex; align-items: center; justify-content: center; width: 38px; height: 54px; }
+.row .cover img { width: 100%; height: 100%; object-fit: contain; }
+.row .cover .nopic { border-radius: 4px; font-size: 0.48rem; font-weight: 800; padding: 2px; line-height: 1.1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; word-break: normal; letter-spacing: -.02em; }
+.row .name { grid-area: name; align-self: end; font-size: 1.0625rem; font-weight: 700; line-height: 1.2; }
+.row .code { grid-area: code; align-self: start; margin-top: 2px; font-size: 0.8125rem; font-weight: 600; color: color-mix(in srgb, var(--ink) 78%, transparent);
+  font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row .count { grid-area: count; font-size: 0.9375rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row .count b { font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+.c-empty { min-height: calc(100dvh - 200px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+.c-empty-hint { max-width: 420px; margin: 0; font-size: 0.9375rem; text-align: center; color: var(--mute); }
+
+/* Quick add: the number box alone in the middle of the page */
+.add-main { min-height: calc(100dvh - 220px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+.c-empty .entry-wrap, .add .entry-wrap { width: min(460px, 100%); }
+.c-empty .entry input, .add .entry input { padding: 16px 18px; font-size: 1.625rem; }
+.entry:has(.scan) input { padding-inline: 60px; }
+.c-empty .message, .add .message { text-align: center; }
+.add .match-wrap { margin: 18px 0 0; }
+.custom-link {
+  padding: 6px 10px; background: none; border: 0; border-radius: 8px;
+  font-size: 0.9375rem; font-weight: 700; color: var(--mute); cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
+}
+.custom-link:hover { color: var(--ink); text-decoration-color: var(--iris); }
+.custom-form { display: flex; flex-direction: column; gap: 12px; width: min(300px, 100%); }
+.custom-form h2 { margin-bottom: 4px; }
+.c-field { display: flex; flex-direction: column; gap: 4px; }
+.c-label { font-size: 0.8125rem; font-weight: 700; color: var(--mute); }
+.c-field input, .c-field select {
+  width: 100%; padding: 10px 12px; background: var(--surface); color: var(--ink);
+  border: 2px solid transparent; border-radius: 10px; box-shadow: var(--shadow-card); font: 600 0.9375rem/1.3 var(--font);
+}
+.m-pics.custom-pics .photo-card-fig { width: 140px; }
+/* The last 10 cards added: one row, newest on the left, scrolling sideways when it doesn't fit. */
+.add-last { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; margin: 0 auto 18px; }
+.add-last .la-label { margin: 0; }
+.la-row { display: flex; gap: 12px; max-width: 100%; margin: 0; padding: 4px 4px 14px; list-style: none; overflow-x: auto; scrollbar-width: thin; }
+.la-row li { flex: none; width: 96px; }
+.add-last .last-added { gap: 12px; margin: 0; }
+.add-last .la-thumb { width: 84px; border-radius: 7px; box-shadow: var(--shadow-card); }
+.add-last .la-num { margin-top: 0; font-size: 0.75rem; white-space: nowrap; }
+.c-title { display: flex; flex: 1; justify-content: space-between; align-items: center; gap: 20px; }
+.c-search { flex: 1 1 260px; max-width: 460px; min-width: 0; }
+.c-search input { padding: 10px 44px 10px 40px; font-size: 1rem; line-height: 1.4; text-align: left; }
+.c-search-icon {
+  position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+  display: inline-flex; color: var(--mute); pointer-events: none;
+}
+.c-search-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.c-search:focus-within .c-search-icon { color: var(--iris); }
+.c-search .c-search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 10px; color: var(--mute); }
+.c-search .c-search-clear:hover { color: var(--ink); }
+.c-results-head { display: flex; align-items: baseline; gap: 10px; }
+.c-results-n { font-size: 1rem; font-weight: 700; color: var(--mute); font-variant-numeric: tabular-nums; }
+.collections .match-wrap { margin-bottom: 24px; }
+/* A text button: bold underlined words, tap-sized; the underline goes violet under the pointer. */
+.guide-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; background: none; border: 0; border-radius: 8px;
+  font-size: 0.9375rem; font-weight: 700; white-space: nowrap; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.guide-btn:hover { text-decoration-color: var(--iris); }
+
+/* All cards: everything you have, one grid per set */
+.c-links { display: flex; align-items: center; gap: 14px; }
+.c-head.cards-head { align-items: flex-start; margin-bottom: 20px; }
+.cards .r-tabs { margin-bottom: 8px; }
+.cards-bar { position: relative; display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.cards-search { flex: 0 1 400px; min-width: 0; }
+.cards-search input { text-align: left; font-size: 1.0625rem; }
+.filter.cards-filter { position: static; flex: none; }
+.cards-filter summary { min-height: 44px; }
+.cards-filter .filter-panel { left: 0; right: auto; width: min(680px, 100%); max-height: min(65vh, 520px); overflow-y: auto; }
+.cards-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 8px; }
+.cards-empty p { margin: 0; }
+.cards-empty .btn { align-self: flex-start; }
+.cards-count { margin: 14px 0 28px; font-size: .9375rem; font-weight: 700; color: var(--mute); }
+
+/* Set screen */
+.s-head { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: -8px 0 -8px -6px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.back::before { content: ""; flex: none; width: var(--icon); height: var(--icon); background: currentColor;
+  -webkit-mask: var(--chevron) center / contain no-repeat; mask: var(--chevron) center / contain no-repeat; }
+.back:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--iris); }
+.crumbs { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 1.0625rem; font-weight: 700; white-space: nowrap; }
+.crumbs > span, .crumbs > .crumb { color: var(--mute); }
+.crumbs > .crumb { text-decoration: none; }
+.crumbs > .crumb:hover { color: var(--ink); }
+.crumbs > span::before, .crumbs > .crumb::before { content: "/"; margin-right: 8px; color: var(--faint); }
+.crumbs > .here { color: var(--ink); }
+.set-title .set-code { font-weight: 600; color: var(--mute); white-space: nowrap; }
+.set-title { margin: 0; font-size: 1.0625rem; font-weight: 800; text-align: right; }
+/* inline-block so a link's hover underline skips the flag (decorations don't reach atomic inlines). */
+.lang-flag { display: inline-block; margin-right: .35em; font-weight: 400; }
+.set-title .flag { margin-right: 10px; font-size: 1.25rem; line-height: 1; vertical-align: -2px; }
+.s-entry { width: 400px; max-width: 100%; margin: 34px auto 30px; text-align: center; }
+/* A card as a thing to pick up, on a soft shadow. */
+.la-thumb, .match .pic, .ex-pic { background: var(--surface); box-shadow: var(--shadow-lift); overflow: hidden; }
+.last-added { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: -6px auto 36px; padding: 0;
+  border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; }
+/* "Last added": a small violet label over the card. */
+.la-label { padding: 2px 12px; border-radius: 99px; background: var(--iris-soft); color: var(--iris-ink); font-size: 0.8125rem; font-weight: 700; line-height: 1.45; }
+.la-thumb { display: block; width: 120px; aspect-ratio: 59 / 86; border-radius: 8px; }
+.la-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.la-thumb .nopic { display: none; }
+.last-added .la-num { margin-top: 2px; }
+/* On the set screen: the card big, its full number and name under it. */
+.set .last-added { gap: 14px; margin: 2px auto 40px; }
+.set .la-thumb { width: 170px; border-radius: 10px; }
+.la-meta { display: flex; flex-direction: column; align-items: center; max-width: 280px; margin-top: 4px; text-align: center; }
+.la-meta .la-num { margin: 0; font-size: 1.125rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.la-meta .la-name { font-size: 0.875rem; line-height: 1.3; color: var(--mute); }
+@media (hover: hover) { .last-added:hover .la-thumb:not(.shining) { transform: translateY(-3px); } }
+
+.match-wrap { display: flex; justify-content: center; margin-bottom: 44px; }
+.match { display: grid; grid-template-columns: auto 260px; gap: 40px; align-items: center; }
+.match:focus { outline: none; }
+/* A card's frame: the scan. */
+.match .pic { aspect-ratio: 59 / 86; border-radius: 10px; }
+.match .pic img { width: 100%; height: 100%; object-fit: contain; }
+.match .pic .nopic { font-size: 1.0625rem; }
+.match h2 { margin: 0 0 18px; font-size: 1.625rem; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; }
+
+/* The scan and optional front/back card slots in the confirm step. */
+.m-pics { display: flex; gap: 24px; }
+.m-pics figure { width: 190px; margin: 0; }
+.m-pics figcaption { margin-top: 12px; font-size: 0.8125rem; font-weight: 700; text-align: center; color: var(--mute); }
+.m-pics.with-photos { align-items: flex-end; gap: 14px; }
+.m-pics.with-photos .scan { width: 170px; }
+.m-pics.with-photos .photo-card-fig { width: 122px; }
+.photo-card { position: relative; width: 100%; padding: 0; }
+.photo-card.cam {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  border: var(--dashed); box-shadow: none; background: var(--soft); color: var(--mute);
+  font-size: 0.8125rem; font-weight: 700; cursor: pointer;
+}
+.photo-card.cam:hover { border-color: var(--ink); color: var(--ink); }
+.photo-card.cam svg {
+  width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.photo-card-hit { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.photo-card-x {
+  position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 26px; height: 26px; padding: 0;
+  background: var(--menu); border: 0; border-radius: 99px; box-shadow: var(--shadow-card); color: var(--ink); cursor: pointer;
+}
+.photo-card-x svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+
+/* A card you own, shown over the set */
+body:has(.backdrop) { overflow: hidden; }
+.match-wrap:has(.backdrop) { margin: 0; }
+.backdrop {
+  position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 24px;
+  background: var(--scrim); animation: fade .15s ease-out;
+}
+.details {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 0; width: min(390px, 100%);
+  max-height: calc(100dvh - 56px); overflow: auto; padding: 76px 28px 24px; text-align: center;
+  background: var(--menu); border-radius: 22px; box-shadow: var(--shadow-pop); animation: rise .2s ease-out;
+}
+/* On a phone: the picture over its photo thumbnails, then what the card is and what you have. Everything keeps its
+   height but the picture, which takes what's left (up to its full size), so the whole pop-up fits on screen without
+   a scroll and without the picture changing size once it's shown. */
+.details > .d-media { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column-reverse; align-items: center; gap: 10px; width: 100%; }
+.details > .d-info { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; width: 100%; margin-top: 12px; }
+/* The picture's size comes from the height its box gets (100cqh), worked out explicitly rather than left to the
+   card's aspect ratio, which Safari resolves from the image's own width; its ••• menu hangs off its top-right corner. */
+.d-media .pic-wrap { container-type: size; flex: 0 1 336px; width: 100%; min-height: 160px; }
+.d-media .pic { width: calc(100cqh * 59 / 86); height: 100cqh; margin: 0 auto; }
+.d-media .photo-more-wrap { position: absolute; z-index: 3; top: -10px; left: calc(50% + 100cqh * 59 / 172 - 22px); }
+/* Official / Front / Back as thumbnails: a row under the picture on a phone, a column beside it on a wide screen. */
+.d-thumbs { display: flex; flex: none; gap: 8px; }
+.thumb { display: grid; place-content: center; justify-items: center; gap: 2px; width: 40px; aspect-ratio: 59 / 86; padding: 0;
+  background: var(--soft); border: 0; border-radius: 6px; overflow: hidden; opacity: .55; cursor: pointer;
+  font: inherit; font-size: 0.625rem; font-weight: 800; color: var(--mute); }
+.thumb img { width: 100%; height: 100%; object-fit: contain; }
+.thumb:hover { opacity: 1; }
+.thumb.on { opacity: 1; box-shadow: 0 0 0 3px var(--iris); }
+.thumb.empty { opacity: 1; background: none; border: var(--dashed); }
+.thumb.empty:hover { color: var(--ink); border-color: var(--ink); }
+.thumb svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* The rarities as chips: violet for the one shown, filled with a ✓ for ones you have, dashed for ones you don't. */
+.details .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; background: none; border: var(--dashed);
+  border-radius: 99px; font: inherit; font-size: 0.875rem; font-weight: 800; color: var(--mute); cursor: pointer; }
+.chip.owned { background: var(--soft); border-color: transparent; color: var(--ink); }
+.chip.showing { background: var(--iris-soft); border-color: transparent; color: var(--iris-ink); }
+@media (hover: hover) { .chip:not(.showing):hover { color: var(--ink); background: var(--soft); } }
+.chip svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.chip strong { font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+/* Wide screens: the picture and its thumbnails on the left at a fixed height, the rest in a column on the right, the
+   eBay at its foot. */
+@media (min-width: 761px) {
+  .details:not(.fixing) { --pic-h: min(470px, calc(100dvh - 162px)); display: grid; grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 28px; align-items: stretch; width: min(820px, 100%); text-align: left; }
+  .details > .d-media { flex-direction: row; align-items: flex-start; gap: 14px; width: auto; }
+  .d-thumbs { flex-direction: column; }
+  .thumb { width: 52px; font-size: 0.6875rem; }
+  .d-media .pic-wrap { flex: none; width: calc(var(--pic-h) * 59 / 86); height: var(--pic-h); }
+  .details > .d-info { align-items: stretch; gap: 14px; margin-top: 0; }
+  .d-info h2 { margin: 0; font-size: 1.75rem; }
+  .d-info .num { margin: -8px 0 0; }
+  .details .chips { justify-content: flex-start; }
+  .d-info .copies, .d-info .read-note { width: 100%; margin: 0; }
+}
+.details .tools { position: absolute; top: 14px; right: 14px; display: flex; gap: 4px; }
+/* The card before and after, in the corner opposite the tools. */
+.details .card-nav { position: absolute; top: 14px; left: 14px; display: flex; gap: 4px; }
+.icon {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; width: var(--icon-btn); height: var(--icon-btn); padding: 0;
+  background: none; color: var(--ink); border: 0; border-radius: 12px; cursor: pointer;
+}
+.icon:hover { background: var(--soft-hover); }
+/* Line icons (dom.js): the same line everywhere, and the same size (--icon) everywhere but the badge on a thumbnail. */
+.icon svg, .add-link svg, .mark svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon svg, .mark svg { width: var(--icon); height: var(--icon); }
+/* "Add cards": the violet button as a square holding a +. */
+.add-link { width: 48px; height: 48px; padding: 0; border-radius: var(--radius); }
+.add-link svg { width: 24px; height: 24px; stroke-width: 2.6; }
+.add-one:hover { color: var(--iris-ink); background: var(--iris-soft); }
+.trash:hover, .trash[aria-expanded="true"] { color: var(--error); background: color-mix(in srgb, var(--error) 14%, var(--menu)); }
+.trash-wrap { position: relative; }
+.trash-menu {
+  position: absolute; z-index: 1; top: calc(100% + 6px); right: 0; min-width: 210px; padding: 6px; text-align: left;
+  background: var(--menu); border-radius: 13px; box-shadow: var(--shadow-pop);
+}
+.trash-menu p { margin: 4px 10px 6px; font-size: 0.8125rem; font-weight: 700; color: var(--mute); }
+.trash-menu button {
+  display: flex; justify-content: space-between; gap: 16px; width: 100%; padding: 8px 10px;
+  background: none; border: 0; border-radius: 7px; font-weight: 700; text-align: left; cursor: pointer;
+}
+.trash-menu button:hover { background: var(--soft); color: var(--error); }
+.trash-menu .n { font-variant-numeric: tabular-nums; }
+.edit-copy:hover { color: var(--ink); background: var(--soft); }
+/* "Fix this copy": the pencil's view, in place of the card. A head with the copy, then its rarity, edition and card,
+   and Save pinned at the foot with what it will change. */
+.details.fixing { padding: 0; align-items: stretch; text-align: left; }
+.details.fixing .tools { top: 10px; right: 10px; }
+.fix { display: flex; flex-direction: column; min-height: 0; }
+.fix-head { display: flex; align-items: center; gap: 10px; padding: 10px 64px 12px 10px; border-bottom: var(--rule); }
+.fix-head .thumb, .fix-found .thumb { flex: none; width: 36px; aspect-ratio: 59 / 86; border-radius: 3px; overflow: hidden; background: var(--soft); }
+.fix-head .thumb img, .fix-found .thumb img { width: 100%; height: 100%; object-fit: contain; }
+.fix-head .thumb .nopic, .fix-found .thumb .nopic { display: none; }
+.fix-head .text, .fix-found .text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.fix-head strong { font-size: 1.0625rem; font-weight: 800; }
+.fix-head .text span, .fix-found .text span { overflow: hidden; font-size: 0.8125rem; font-weight: 700; color: var(--mute);
+  white-space: nowrap; text-overflow: ellipsis; }
+.fix-body { display: flex; flex-direction: column; gap: 18px; padding: 16px 18px 18px; }
+.fix-label { margin: 0 0 8px; font-size: 0.8125rem; font-weight: 800; color: var(--mute); }
+.fix .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.fix .chips button { padding: 6px 13px; background: var(--soft); border: 0; border-radius: 99px;
+  font-size: 0.875rem; font-weight: 700; cursor: pointer; }
+.fix .chips button.on { background: var(--iris-soft); color: var(--iris-ink); }
+.seg-pick { display: flex; gap: 2px; padding: 3px; background: var(--soft); border-radius: 99px; }
+.seg-pick button { flex: 1; padding: 6px 10px; background: none; border: 0; border-radius: 99px; font-size: 0.875rem; font-weight: 700; cursor: pointer; }
+.seg-pick button.on { background: var(--iris-soft); color: var(--iris-ink); }
+.fix-search input { width: 100%; padding: 9px 12px; border: 2px solid transparent; border-radius: 12px; background: var(--soft);
+  font: 700 0.9375rem var(--font); color: var(--ink); }
+.fix-search input:focus { outline: none; border-color: var(--iris); }
+.fix-found { margin: 6px 0 0; padding: 0; list-style: none; }
+.fix-found button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 6px 8px; background: none;
+  border: 0; border-radius: 10px; text-align: left; cursor: pointer; }
+.fix-found button:hover { background: var(--soft); }
+.fix-found button.on { background: var(--iris-soft); }
+.fix-found button svg { flex: none; width: 22px; height: 22px; margin-left: auto; fill: none; stroke: currentColor; stroke-width: 2; }
+.fix-found strong { font-size: 0.9375rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.fix-found .none { padding: 8px; font-size: 0.875rem; color: var(--mute); }
+.fix-foot { position: sticky; bottom: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px 18px 16px;
+  background: var(--menu); border-top: var(--rule); }
+.fix-said { margin: 0; font-size: 0.8125rem; font-weight: 700; text-align: center; }
+.fix-said s { color: var(--mute); }
+.fix-foot .btn { align-self: stretch; }
+.fix-foot .btn:disabled { background: var(--soft); color: var(--mute); transform: none; cursor: default; }
+.details .pic.missing img { filter: grayscale(1); opacity: .4; }
+.details .num { margin: 0 0 10px; font-size: 0.9375rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--mute); }
+.details .num a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.details .num a:hover { color: var(--ink); text-decoration-color: var(--iris); }
+.details h2 { margin-bottom: 4px; font-size: clamp(1.25rem, 5.6vw, 1.625rem); line-height: 1.1; }
+/* A rarity with several copies folds open to list them, each with its front and back photo in miniature. */
+.copies { list-style: none; margin: 4px 0 6px; padding: 0 0 0 14px; border-left: 3px solid var(--iris-soft); text-align: left; }
+.copy-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 8px; background: none; border: 0; border-radius: 8px;
+  font-size: 0.9375rem; font-weight: 700; color: var(--mute); cursor: pointer; }
+@media (hover: hover) { .copy-row:hover { color: var(--ink); background: var(--soft); } }
+.copy-row.on, .copy-row.on:hover { color: var(--ink); background: var(--iris-soft); }
+.copy-read { margin-left: auto; font-size: 0.875rem; font-weight: 700; }
+.read-note { width: min(300px, 100%); margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+  background: var(--soft); text-align: center; }
+.read-note p { margin: 0 0 8px; font-size: 0.875rem; font-weight: 700; }
+.read-note-actions { display: flex; gap: 8px; }
+.read-note-actions .btn { flex: 1; margin: 0; padding: 8px 10px; font-size: 0.875rem; }
+/* The eBay buttons: beside each other on a phone where they fit, stacked at the foot of the column on a wide screen. */
+.d-actions { display: flex; gap: 10px; width: min(320px, 100%); margin-top: 12px; padding-bottom: 4px; }
+.d-actions > * { flex: 1; margin: 0; }
+.d-actions .btn { align-self: stretch; gap: 8px; padding-inline: 12px; }
+.d-actions { flex-wrap: wrap; }
+.d-actions > .sell, .d-actions > .sell-wrap { flex-basis: 100%; }
+@media (min-width: 761px) {
+  .d-actions { flex-direction: column; flex-wrap: nowrap; width: 100%; margin-top: auto; padding-top: 4px; }
+}
+/* The card details picture, with a ••• in its corner on one of your photos. */
+.pic-wrap { position: relative; }
+.photo-more {
+  display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0;
+  background: var(--menu); border: 0; border-radius: 99px; box-shadow: var(--shadow-card); color: var(--ink); cursor: pointer;
+}
+.photo-more:hover { color: var(--iris-ink); background: var(--iris-soft); }
+.photo-more svg { width: 20px; height: 20px; fill: currentColor; stroke: none; }
+.photo-menu { min-width: 0; white-space: nowrap; }
+.photo-menu button { justify-content: flex-start; align-items: center; gap: 10px; }
+.photo-menu svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.photo-menu .danger:hover { color: var(--error); }
+.photo-card-x:hover { color: var(--error); background: color-mix(in srgb, var(--error) 14%, var(--menu)); }
+.details .pic[data-file]:not([data-file=""]), .m-pics .scan .pic[data-file]:not([data-file=""]) { cursor: zoom-in; }
+
+/* Full-screen card image lightbox & photo removal confirmation dialog. */
+body:has(.lightbox, .confirm-backdrop) { overflow: hidden; }
+.lightbox {
+  position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: rgba(15, 10, 24, .88); cursor: zoom-out;
+  animation: fade .15s ease-out;
+}
+.lightbox img {
+  max-width: min(92vw, 680px); max-height: 90dvh; object-fit: contain;
+  border-radius: 14px; box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+}
+.lightbox-close, .lightbox-close:hover {
+  position: fixed; top: 14px; right: 14px; background: var(--menu); box-shadow: var(--shadow-card);
+}
+.confirm-backdrop {
+  position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center;
+  padding: 24px; background: var(--scrim); animation: fade .12s ease-out;
+}
+.confirm-box {
+  width: min(340px, 100%); padding: 24px 22px 20px; text-align: center;
+  background: var(--menu); border-radius: 22px; box-shadow: var(--shadow-pop);
+}
+.confirm-box h3 { margin: 0 0 6px; font-size: 1.25rem; font-weight: 800; }
+.confirm-box p { margin: 0 0 18px; font-size: 0.9375rem; color: var(--mute); }
+.confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.confirm-actions .btn { width: 100%; margin: 0; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+.no-anim { animation: none !important; }
+
+.s-progress { display: grid; grid-template-columns: 1fr auto auto; gap: 18px; align-items: center; margin-bottom: 28px; }
+/* The Filter button at the end of the progress row; its panel drops down under it: rarity chips, All cards /
+   Missing, the commons switch. */
+.s-progress.bare { display: flex; justify-content: flex-end; }
+.filter { position: relative; }
+.filter summary { display: flex; align-items: center; gap: 8px; max-width: 46vw; list-style: none; }
+.filter summary::-webkit-details-marker { display: none; }
+.filter summary span { overflow: hidden; text-overflow: ellipsis; }
+.filter summary svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.filter summary.on { background: var(--iris-soft); color: var(--iris-ink); }
+.filter[open] summary:not(.on) { background: var(--soft-hover); }
+.filter-panel {
+  position: absolute; z-index: 20; top: calc(100% + 8px); right: 0; display: flex; flex-direction: column; gap: 14px;
+  width: min(420px, calc(100vw - 32px)); padding: 14px;
+  background: var(--menu); border-radius: 16px; box-shadow: var(--shadow-pop);
+  animation: rise .14s ease-out;
+}
+.filter-panel .r-tabs + .r-tabs { padding-top: 14px; border-top: var(--rule); }
+.filter-group { display: flex; flex-direction: column; gap: 8px; }
+.filter-group + .filter-group { padding-top: 14px; border-top: var(--rule); }
+.filter-label { font-size: 0.75rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--mute); }
+.filter-clear { align-self: flex-start; padding: 2px 4px; background: none; border: 0; font-size: 0.875rem; font-weight: 700; color: var(--mute); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.filter-clear:hover { color: var(--ink); text-decoration-color: var(--iris); }
+.plain-switch { display: flex; align-items: center; gap: 10px; font-size: 0.875rem; font-weight: 700; line-height: 1.45; white-space: nowrap; cursor: pointer; }
+.s-none { margin: 24px 0; font-size: 1rem; font-weight: 700; }
+/* Tabs: filled chips that wrap onto more lines when they don't fit; the chosen one is violet. */
+.r-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab {
+  padding: 6px 14px; background: var(--soft); border: 0; border-radius: 99px;
+  font-size: 0.9375rem; font-weight: 700; line-height: 1.45; white-space: nowrap; cursor: pointer;
+}
+@media (hover: hover) { .tab:hover { background: var(--soft-hover); } }
+.tab[aria-checked="true"], .tab[aria-checked="true"]:hover,
+.tab[aria-pressed="true"], .tab[aria-pressed="true"]:hover { background: var(--iris-soft); color: var(--iris-ink); }
+.s-count { font-size: 1.0625rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.s-count b { font-size: 1.75rem; font-weight: 800; letter-spacing: -.02em; }
+
+/* The set's cards, each with its number underneath. One you have stands on a soft shadow; one you
+   don't lies flat, its picture greyed out. */
+.grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 20px min(14px, 1vw); }
+.pocket { min-width: 0; }
+.pocket .slot { width: 100%; }
+.nowrap { white-space: nowrap; }
+.count-badge {
+  position: absolute; z-index: 2; top: -10px; right: -10px; display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0 6px;
+  background: var(--iris); color: var(--on-iris); border-radius: 99px; box-shadow: 0 0 0 2px var(--bg);
+  font-size: 0.8125rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; pointer-events: none;
+}
+.pocket-num { display: block; margin-top: 12px; font-size: 0.875rem; font-weight: 800; line-height: 1.2; text-align: center; font-variant-numeric: tabular-nums; }
+@media (min-width: 761px) {
+  .grid .pocket-num { font-size: min(0.875rem, 1.2vw); }
+  /* Full numbers ("MAGO-EN064"), on All cards and in search results, need to be smaller to fit. */
+  .cards .grid .pocket-num, .c-cards-grid .pocket-num { font-size: min(0.75rem, 1.1vw); }
+}
+.pocket-sub { display: block; margin-top: 2px; font-size: 0.75rem; font-weight: 700; line-height: 1.2; text-align: center; color: var(--mute); }
+.tab-n { margin-left: 6px; font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; opacity: .7; }
+.slot { position: relative; display: block; container-type: inline-size; aspect-ratio: 59 / 86; padding: 0; border: 0; border-radius: 8px; background: none;
+  cursor: pointer; }
+.slot .slot-pic { border-radius: 8px; background: var(--surface); box-shadow: var(--shadow-card); transition: box-shadow .12s ease-out; }
+/* Grey until the picture arrives, so a slot still loading doesn't look like nothing is there. */
+.slot img { width: 100%; height: 100%; object-fit: contain; background: var(--soft); }
+.slot.empty .slot-pic { display: block; height: 100%; overflow: hidden; background: var(--soft); box-shadow: none; }
+.slot.empty img { filter: grayscale(1); opacity: .4; transition: opacity .12s; }
+.slot.empty + .pocket-num { color: var(--mute); }
+.slot .nopic { font-size: 0.6875rem; }
+/* The card just looked up: ringed in violet. */
+.slot.target .slot-pic, .slot.empty.target .slot-pic { box-shadow: 0 0 0 3px var(--iris); }
+.slot.empty.target + .pocket-num { color: var(--iris-ink); }
+/* Pointing at a card lifts it; a space for a missing one clears a little. */
+@media (hover: hover) {
+  .slot:not(.empty):hover { z-index: 1; transform: translateY(-4px); }
+  .slot:not(.empty, .target):hover .slot-pic { box-shadow: var(--shadow-lift); }
+  .slot.empty:hover img { opacity: .6; }
+}
+.slot:focus-visible { z-index: 1; }
+.flying { position: fixed; z-index: 50; margin: 0; border-radius: 10px; box-shadow: var(--shadow-lift); overflow: hidden; pointer-events: none; transform-origin: 0 0; }
+.flying img { width: 100%; height: 100%; object-fit: cover; }
+
+/* A note at the foot of the screen: a floating card, its action in violet; above a pop-up's dimmed page. */
+.toast {
+  position: fixed; z-index: 60; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); translate: -50% 0;
+  display: flex; align-items: center; gap: 4px; width: max-content; max-width: calc(100% - 32px); padding: 6px 18px;
+  background: var(--menu); color: var(--ink); border-radius: var(--radius); box-shadow: var(--shadow-pop);
+  font-size: 0.9375rem; font-weight: 700; line-height: 1.35; animation: rise .2s ease-out;
+}
+.toast span { padding: 8px 0; }
+.toast button {
+  flex: none; min-height: 44px; margin-right: -12px; padding: 0 14px; background: none; border: 0; border-radius: 8px;
+  color: var(--iris-ink); font-weight: 800; cursor: pointer;
+}
+.toast button:hover { background: var(--soft); }
+/* On a wide screen it sits in the corner, clear of a card's pop-up in the middle. */
+@media (min-width: 761px) { .toast { left: 24px; translate: none; } }
+
+/* Footer link */
+.site-foot { display: flex; justify-content: center; gap: 24px; width: 100%; max-width: 1200px; margin: auto auto 0; padding: 0 44px 36px; }
+
+/* On/off switch: a filled pill with a white knob that slides right, onto violet, when on. */
+.switch {
+  position: relative; flex: none; width: 48px; height: 28px; padding: 0; border: 0; border-radius: 99px; cursor: pointer;
+  background: var(--faint); transition: background .15s;
+}
+.switch::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .15s;
+}
+.switch[aria-checked="true"] { background: var(--iris); }
+.switch[aria-checked="true"]::after { transform: translateX(20px); }
+@media (prefers-reduced-motion: reduce) { .switch, .switch::after { transition: none; } }
+
+.entry input[type="search"] { -webkit-appearance: none; appearance: none; }
+.entry input[type="search"]::-webkit-search-cancel-button, .entry input[type="search"]::-webkit-search-decoration { display: none; }
+
+/* Rarity guide */
+.guide { margin: 0 auto; }
+.guide h1 { margin: 36px 0 10px; }
+.guide .lede { margin: 0 0 28px; }
+.settings { max-width: 720px; }
+.set-block { margin-top: 28px; }
+.set-block h2 { margin: 0 0 10px; font-size: 0.875rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--mute); }
+.set-card { border-radius: 16px; padding: 2px 20px; background: var(--surface); box-shadow: var(--shadow-card); }
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 58px; padding: 12px 0; }
+.setting-row > .btn, .setting-row > .switch { flex: none; }
+.setting-copy { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; }
+.setting-copy .bar { max-width: 420px; height: 8px; margin-top: 6px; }
+.setting-copy p { margin: 0; font-size: 0.875rem; color: var(--mute); }
+.set-block > .message { margin: 12px 0; }
+.rarity-list { margin: 0; padding: 0; list-style: none; }
+.rarity-row { display: grid; grid-template-columns: 260px 1fr; align-items: start; gap: 32px; padding: 28px 0; }
+.rarity-row + .rarity-row { border-top: var(--rule); }
+.guide-sub { margin: 48px 0 0; padding-bottom: 8px; font-size: 1.5rem; font-weight: 800; }
+.rarity-text { position: sticky; top: 20px; }
+.rarity-text h2 { margin: 0 0 6px; font-size: 1.375rem; font-weight: 800; letter-spacing: -.01em; }
+.rarity-text p { margin: 0; line-height: 1.45; }
+.examples { display: flex; flex-wrap: wrap; gap: 24px; }
+.examples figure { margin: 0; width: 200px; }
+.ex-pic { aspect-ratio: 59 / 86; border-radius: 10px; }
+.ex-pic img { width: 100%; height: 100%; object-fit: contain; background: var(--soft); }
+.no-example { margin: 0; font-size: 0.875rem; color: var(--mute); }
+/* The guide is for spotting the foil, so its glare is brighter than on the pop-up. */
+.guide .f-glare { --glare: .55; --glare-edge: .12; }
+
+@media (max-width: 760px) {
+  #app { padding: 20px 16px 40px; }
+  .c-head { margin-bottom: 20px; }
+  .c-head h1, .guide h1 { font-size: 2.125rem; }
+  .c-title { flex-wrap: wrap; gap: 14px 12px; }
+  .c-search { flex: 1 0 100%; max-width: none; order: 3; }
+  .c-empty { min-height: calc(100dvh - 160px); }
+  .c-empty .entry input, .add .entry input { font-size: 1.375rem; }
+  /* Quick add's box keeps room for the camera at both ends, so on a narrow phone its hint shrinks to fit in full. */
+  .add .entry input { padding-inline: 52px; }
+  .add .entry input::placeholder { font-size: clamp(0.875rem, calc((100vw - 150px) / 10.5), 1.375rem); }
+  /* On a phone the box sits near the top, so its suggestions and the match open above the keyboard, not under it. */
+  .add-main { min-height: 0; justify-content: flex-start; padding-top: 16px; }
+  /* The last 10 wrap into rows of five that fit the screen, instead of a strip cut off at the edge. */
+  .add-last { order: 2; margin: 22px auto 0; }
+  .la-row { flex-wrap: wrap; justify-content: center; gap: 14px 8px; width: 100%; padding: 0 0 4px; overflow: visible; }
+  .la-row li { width: calc((100% - 32px) / 5); min-width: 0; }
+  .add-last .last-added { flex-direction: column; gap: 8px; width: 100%; }
+  .add-last .la-thumb { width: 100%; border-radius: 5px; }
+  /* The whole number on one line, scaled to the narrow column rather than broken at its dash. */
+  .add-last .la-num { max-width: 100%; font-size: min(2.4vw, 0.625rem); letter-spacing: -.02em; }
+  .overall { gap: 14px; margin-bottom: 36px; }
+  .overall .pct { font-size: 1.625rem; }
+  .lang h2 { font-size: 1.375rem; }
+  .rows { grid-template-columns: 1fr; gap: 12px; }
+  .row { padding-right: 14px; }
+  .row .name { font-size: 1rem; }
+  /* Where you are on one line, the set's name under it. */
+  .s-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  /* A long name wraps rather than cutting off the set's code. */
+  .set-title { max-width: 100%; text-align: left; }
+  .s-entry { width: auto; margin: 20px 0 24px; }
+  .cards-search { flex: 1; }
+  /* Last added is a small row on a phone (the card, then its label, number and name), so the set's cards start on
+     the first screen. */
+  .set .last-added { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center;
+    justify-items: start; width: 100%; margin: 0 0 24px; text-align: left; }
+  .set .la-thumb { grid-column: 1; grid-row: 1 / 3; width: 64px; border-radius: 6px; }
+  .set .last-added .la-label { grid-column: 2; grid-row: 1; align-self: end; }
+  .set .la-meta { grid-column: 2; grid-row: 2; align-self: start; align-items: flex-start; max-width: none; margin: 0;
+    text-align: left; }
+  .s-progress { gap: 12px; }
+  .s-count b { font-size: 1.5rem; }
+  .match-wrap { margin-bottom: 28px; }
+  .match { grid-template-columns: 1fr; gap: 26px; width: 100%; }
+  .match:not(.details) .pic { width: min(220px, 60vw); margin: 0 auto; }
+  .m-pics { justify-content: center; gap: 16px; }
+  .m-pics figure { width: min(170px, 42vw); }
+  .m-pics.with-photos { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 10px; align-items: end; }
+  .m-pics.with-photos.custom-pics { grid-template-columns: 1fr 1fr; max-width: 280px; margin: 0 auto; }
+  .m-pics.with-photos figure, .m-pics.with-photos .scan, .m-pics.with-photos .photo-card-fig { width: auto; }
+  .match .m-pics .pic { width: 100%; }
+  .backdrop { padding: 16px 20px 22px 14px; }
+  .details { gap: 0; padding: 68px 18px 18px; }
+  .details .tools { top: 10px; right: 10px; }
+  .details .card-nav { top: 10px; left: 10px; }
+  /* Chips get a taller tap target on a phone. */
+  .tab { padding: 9px 14px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 16px 10px; }
+  .pocket-num { margin-top: 10px; font-size: 0.75rem; }
+  /* All cards' full numbers ("MAMS-EN005") are longer than a set's "005": three across, not four. */
+  .cards .grid, .c-cards-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+  .site-foot { flex-wrap: wrap; gap: 0 16px; padding: 0 16px 32px; }
+  .guide h1 { margin-top: 24px; }
+  .rarity-row { grid-template-columns: 1fr; gap: 14px; padding: 22px 0; }
+  .rarity-text { position: static; }
+  .examples { gap: 16px 14px; }
+  .examples figure { width: calc(50% - 7px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Suggestions under the number box */
+.suggest {
+  position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 12px); max-height: min(560px, 70vh); overflow: auto;
+  margin: 0; padding: 6px; list-style: none; text-align: left;
+  background: var(--menu); border-radius: 16px; box-shadow: var(--shadow-pop);
+}
+.suggest li { display: flex; align-items: center; gap: 16px; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+.suggest li[aria-selected="true"] { background: var(--iris-soft); }
+.suggest .thumb { flex: none; width: 76px; aspect-ratio: 59 / 86; border-radius: 5px; overflow: hidden; background: var(--soft); }
+.suggest .thumb img { width: 100%; height: 100%; object-fit: contain; }
+.suggest .thumb .nopic { display: none; }
+.suggest li:not(.owned) .thumb img { filter: grayscale(1); opacity: .75; }
+.suggest .text { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.25; }
+.suggest .num { font-size: 1.0625rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.suggest .name { font-size: 0.9375rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.suggest .have { flex: none; font-size: 1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* Foil: a drawn-on shine over a card picture for its rarity (scans come out flat), built from the parts a real foil
+   has (see foil.js): .f-card is a texture over the whole card, .f-art the artwork's foil, .f-name the name's, and
+   .foil::before a foil frame. Positions follow a standard card. --mx/--my is where the light is; the pointer sets it,
+   otherwise it drifts. Each layer only lights up near the light, so the scan never washes out. */
+@property --mx { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@property --my { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+.pic[data-foil] { position: relative; isolation: isolate; --rx: 0deg; --ry: 0deg; transition: transform .25s ease-out; }
+.pic[data-foil]:not([data-foil=""]):not([data-foil="plain"]):not(.shining) { animation: foil-drift 7s ease-in-out infinite; }
+.pic[data-foil].offscreen { animation-play-state: paused; }
+/* A card with no foil only catches a soft glare where the light is. */
+[data-foil="plain"] .f-glare { opacity: .6; }
+.pic.shining { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: none; will-change: transform; }
+.foil, .foil i { position: absolute; pointer-events: none; }
+.foil { inset: 0; overflow: hidden; border-radius: inherit;
+  --rainbow: linear-gradient(115deg, #ff7a85, #ffd36e 16%, #b6ff8f 32%, #6fe3ff 48%, #9e8bff 64%, #ff8ad8 80%, #ff7a85);
+  --spot: radial-gradient(farthest-corner circle at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, .5) 30%, transparent 65%);
+  --spot-wide: radial-gradient(farthest-corner circle at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, .55) 35%, rgba(0, 0, 0, .12) 70%, transparent 95%);
+  --gold-sweep: linear-gradient(115deg, transparent 25%, #fff0b3 42%, #ffcf4a 50%, #fff0b3 58%, transparent 75%);
+  --silver-sweep: linear-gradient(115deg, transparent 25%, #fff 42%, #cfd8e3 50%, #fff 58%, transparent 75%);
+  --relief: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .9) 47%, rgba(215, 228, 242, .9) 53%, transparent 70%);
+  --streaks: repeating-linear-gradient(62deg, #000 0 1px, rgba(0, 0, 0, .25) 1px 2.5px, transparent 2.5px 5px); }
+.foil i { display: block; }
+.f-art { left: 12.4%; right: 12.4%; top: 18.4%; bottom: 27.6%; -webkit-mask-image: var(--spot); mask-image: var(--spot); }
+.f-name { left: 6.5%; right: 19%; top: 4.6%; height: 6.4%; }
+.f-glare { inset: 0; mix-blend-mode: soft-light;
+  background: radial-gradient(farthest-corner circle at var(--mx) var(--my), rgba(255, 255, 255, var(--glare, .45)) 0%, rgba(255, 255, 255, var(--glare-edge, .1)) 25%, transparent 55%); }
+
+/* Whole-card textures: rainbow light seen through a pattern, strongest near the light */
+.f-card { inset: 0;
+  background: var(--rainbow) calc(100% - var(--mx)) var(--my) / 200% 200%; mix-blend-mode: color-dodge; opacity: .5;
+  -webkit-mask: var(--pat) 0 0 / var(--tile), var(--spot-wide); -webkit-mask-composite: source-in;
+  mask: var(--pat) 0 0 / var(--tile), var(--spot-wide); mask-composite: intersect; }
+/* Parallel: a fine dot screen over everything, frame and all */
+[data-foil~="parallel"] .f-card { --pat: radial-gradient(circle, #000 0 .6px, transparent 1px); --tile: 3px 3px; opacity: .32; }
+[data-foil~="mosaic"] .f-card { --pat: conic-gradient(#000 25%, rgba(0, 0, 0, .3) 0 50%, #000 0 75%, rgba(0, 0, 0, .3) 0); --tile: 6px 6px; opacity: .35; }
+[data-foil~="starfoil"] .f-card { --pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M6 1l1.2 3.8L11 6 7.2 7.2 6 11 4.8 7.2 1 6l3.8-1.2z'/%3E%3Cpath d='M18 12l.8 2.2L21 15l-2.2.8L18 18l-.8-2.2L15 15l2.2-.8z'/%3E%3C/svg%3E"); --tile: 22px 22px; opacity: .55; }
+[data-foil~="shatter"] .f-card { --pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 0L22 14L9 40L0 30ZM22 14L48 0L40 26L9 40ZM48 0L60 0L60 22L40 26ZM9 40L40 26L52 60L14 60ZM40 26L60 22L60 60L52 60ZM0 30L9 40L14 60L0 60Z' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3Cpath d='M22 14L48 0L40 26L9 40Z M40 26L60 22L60 60L52 60Z' fill-opacity='.45'/%3E%3C/svg%3E"); --tile: 60px 60px; opacity: .5; }
+/* Kaiba Corporation: a silver hi-tech pattern with the KC logo */
+[data-foil~="kc"] .f-card { --pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='32'%3E%3Cpath d='M10 1l9 5v10l-9 5-9-5V6z' fill='none' stroke='%23000' stroke-width='1'/%3E%3Ctext x='10' y='14.5' font-family='Arial' font-weight='900' font-size='8' text-anchor='middle'%3EKC%3C/text%3E%3Cpath d='M19 11h11M30 11v14M10 21v9' fill='none' stroke='%23000' stroke-width='.8'/%3E%3C/svg%3E"); --tile: 34px 32px; opacity: .32;
+  background: linear-gradient(115deg, #cfe3ff, #fff 40%, #9fc4ff 60%, #fff) calc(100% - var(--mx)) var(--my) / 200% 200%; }
+/* Millennium: gold Millennium Eyes */
+[data-foil~="millennium"] .f-card { --pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='32'%3E%3Cpath d='M3 15Q15 5 27 15Q15 25 3 15Z' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3Ccircle cx='15' cy='15' r='3.6'/%3E%3Cpath d='M15 21v6M12 27h6' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E"); --tile: 30px 32px; opacity: .3;
+  background: linear-gradient(115deg, #ffcf4a, #fff4c8 40%, #e0a400 60%, #fff4c8) calc(100% - var(--mx)) var(--my) / 200% 200%; }
+/* Starlight: fine rainbow streaks running across the whole card */
+[data-foil~="starlight"] .f-card { --pat: var(--streaks);
+  --tile: 100% 100%; opacity: .85; background-size: 120% 120%; }
+
+/* Foil frames: gold or silver light running round the card's edge */
+:is([data-foil~="goldframe"], [data-foil~="silverframe"]) .foil::before { content: ""; position: absolute; inset: 0; padding: 4.2% 4.8% 4.6%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; mix-blend-mode: overlay;
+  background: var(--gold-sweep) var(--mx) var(--my) / 240% 240%; }
+[data-foil~="silverframe"] .foil::before { background: var(--silver-sweep) var(--mx) var(--my) / 240% 240%; }
+
+/* Artwork foils. Overlay blending lights up the scan without washing it out: darks stay dark. */
+/* Holo: rainbow light and a bright band that slides the other way as the light moves */
+[data-foil~="holo"] .f-art {
+  background:
+    linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, .55) 50%, transparent 62%) calc(100% - var(--mx)) 0 / 250% 100%,
+    var(--rainbow) var(--mx) var(--my) / 220% 220%;
+  mix-blend-mode: overlay; opacity: .7;
+}
+/* Holographic: a full-colour hologram, brighter and more rainbow than holo */
+[data-foil~="holographic"] .f-art { background: var(--rainbow) var(--mx) var(--my) / 140% 140%; mix-blend-mode: color-dodge; opacity: .45; }
+[data-foil~="holographic"] .f-art::before { content: ""; position: absolute; inset: 0; mix-blend-mode: overlay;
+  background: repeating-radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, .6) 0 2px, transparent 2px 7px); }
+[data-foil~="gold"] .f-art {
+  background: var(--gold-sweep) var(--mx) var(--my) / 260% 260%;
+  mix-blend-mode: overlay; opacity: .85;
+}
+[data-foil~="platinum"] .f-art {
+  background: var(--silver-sweep) var(--mx) var(--my) / 240% 240%;
+  mix-blend-mode: overlay; opacity: .9; }
+/* Secret: a soft rainbow wash, and a fine diagonal crosshatch of foil lines that each catch the light in colour */
+:is([data-foil~="secret"], [data-foil~="prismatic"]) .f-art {
+  background: var(--rainbow) var(--mx) var(--my) / 200% 200%; mix-blend-mode: overlay; opacity: .65;
+}
+[data-foil~="secret"] .f-art::before {
+  content: ""; position: absolute; inset: 0; mix-blend-mode: color-dodge; opacity: .6;
+  background: var(--rainbow) calc(100% - var(--mx)) var(--my) / 150% 150%;
+  --lines: repeating-linear-gradient(45deg, #000 0 1px, transparent 1px 3.5px), repeating-linear-gradient(-45deg, rgba(0, 0, 0, .55) 0 1px, transparent 1px 3.5px);
+  -webkit-mask-image: var(--lines); mask-image: var(--lines);
+}
+/* Prismatic: a grid of tiny prisms, each splitting the light into its own rainbow */
+[data-foil~="prismatic"] .f-art { opacity: .9; }
+[data-foil~="prismatic"] .f-art::before { content: ""; position: absolute; inset: 0; mix-blend-mode: overlay;
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .6) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, .6) 0 1px, transparent 1px 6px); }
+[data-foil~="prismatic"] .f-art::after { content: ""; position: absolute; inset: 0; mix-blend-mode: color-dodge; opacity: .45;
+  background: conic-gradient(from 0deg, #ff7a85, #ffd36e, #b6ff8f, #6fe3ff, #9e8bff, #ff8ad8, #ff7a85) var(--mx) var(--my) / 12px 12px; }
+/* Glitter: specks in uneven tiles, so they don't line up into a grid; white, gold or silver */
+:is([data-foil~="glitter"], [data-foil~="goldglitter"], [data-foil~="silverglitter"]) .f-art::after {
+  content: ""; position: absolute; inset: 0; mix-blend-mode: screen; opacity: .85; --c: #fff;
+  background:
+    radial-gradient(circle at 30% 40%, var(--c) 0 .6px, transparent 1.2px) 0 0 / 7px 11px,
+    radial-gradient(circle at 70% 25%, var(--c) 0 .5px, transparent 1.1px) 3px 5px / 13px 9px,
+    radial-gradient(circle at 45% 75%, var(--c) 0 .8px, transparent 1.6px) 1px 2px / 17px 23px,
+    radial-gradient(circle at 15% 60%, var(--c) 0 1px, transparent 2px) 5px 0 / 29px 19px;
+}
+[data-foil~="goldglitter"] .f-art::after { --c: #ffe08a; }
+[data-foil~="silverglitter"] .f-art::after { --c: #e8f2ff; }
+/* Collector's: starlight's rainbow streaks, on the artwork only */
+[data-foil~="collectors"] .f-art { background: var(--rainbow) calc(100% - var(--mx)) var(--my) / 150% 150%; mix-blend-mode: color-dodge; opacity: .8;
+  -webkit-mask: var(--streaks), var(--spot); -webkit-mask-composite: source-in; mask: var(--streaks), var(--spot); mask-composite: intersect; }
+/* Ultimate: raised artwork that catches the light as a silvery relief */
+[data-foil~="ultimate"] .f-art {
+  background: var(--relief) var(--mx) var(--my) / 260% 260%;
+  mix-blend-mode: overlay; opacity: .8; }
+[data-foil~="ultimate"] .f-art::before { content: ""; position: absolute; inset: 0; mix-blend-mode: soft-light;
+  background: repeating-linear-gradient(-35deg, rgba(255, 255, 255, .7) 0 1px, rgba(0, 0, 0, .35) 1px 2px, transparent 2px 4px); }
+/* Ghost: a pale silvery hologram */
+[data-foil~="ghost"] .f-art {
+  background: var(--relief) var(--mx) var(--my) / 260% 260%,
+    linear-gradient(rgba(200, 220, 240, .5), rgba(200, 220, 240, .5));
+  mix-blend-mode: screen; opacity: .45; }
+/* Extra secret: a holo band that sweeps across the whole card, frame and all */
+[data-foil~="extra"] .foil::after { content: ""; position: absolute; inset: 0; mix-blend-mode: overlay;
+  background:
+    repeating-linear-gradient(-30deg, transparent 0 3px, rgba(255, 255, 255, .25) 3px 4px),
+    linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .8) 44%, #9ff0ff 50%, #ffb3f0 54%, transparent 68%) calc(100% - var(--mx)) 0 / 260% 100%; }
+/* Quarter century: a faint second rainbow over the whole card */
+[data-foil~="qc"] .foil::after { content: ""; position: absolute; inset: 0; background: var(--rainbow) var(--my) var(--mx) / 200% 200%;
+  -webkit-mask-image: var(--spot); mask-image: var(--spot); mix-blend-mode: overlay; opacity: .3; }
+
+/* Names: a glint that runs along the name as the light moves, faded in at its ends */
+.foil .f-name { --glint: linear-gradient(90deg, transparent 25%, #000 42%, #000 58%, transparent 75%);
+  --feather: linear-gradient(90deg, transparent, #000 6%, #000 88%, transparent), linear-gradient(transparent, #000 25%, #000 75%, transparent);
+  -webkit-mask: var(--glint) var(--mx) 0 / 300% 100% no-repeat, var(--feather);
+  -webkit-mask-composite: source-in, source-in; mask: var(--glint) var(--mx) 0 / 300% 100% no-repeat, var(--feather); mask-composite: intersect; }
+[data-foil~="silvername"] .f-name { background: linear-gradient(#fff, #dfe8f2); mix-blend-mode: overlay; opacity: .9; }
+[data-foil~="goldname"] .f-name { background: linear-gradient(#fff4c8, #ffcc33); mix-blend-mode: overlay; opacity: .9; }
+[data-foil~="rainbowname"] .f-name { background: var(--rainbow) var(--mx) 0 / 200% 100%; mix-blend-mode: color; opacity: .75; }
+@keyframes foil-drift {
+  0%, 100% { --mx: 18%; --my: 26%; }
+  50% { --mx: 82%; --my: 74%; }
+}
+/* In a set's grid the shine sits still (a page of drifting cards is too busy) and only follows the pointer. */
+.slot-pic { display: block; width: 100%; height: 100%; overflow: hidden; }
+.pocket .slot .slot-pic[data-foil]:not(.shining) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pic[data-foil]:not([data-foil=""]):not(.shining) { animation: none; }
+}
+
+/* Selling a copy on eBay, in the card's pop-up: a button, then a price box, then the listing once it's up. */
+.sell-wrap { display: flex; flex-direction: column; gap: 6px; }
+.sell-wrap .btn { align-self: stretch; gap: 8px; }
+.sell { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; background: var(--soft);
+  border-radius: var(--radius); }
+.sell-k { margin: 0; font-size: 0.6875rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+.sell-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sell-row .btn { margin: 0; padding: 8px 16px; }
+.sell-price { display: flex; align-items: center; gap: 4px; font-weight: 800; }
+.sell-price input, .sell-num, .sell-select { width: 6.5em; padding: 8px 10px; border: 2px solid transparent; border-radius: 10px; font: inherit; color: var(--ink); background: var(--soft); }
+.sell-select { width: min(240px, 100%); }
+.sell-link { font-weight: 700; }
+.sell-end, .sell-cancel { margin-left: auto; padding: 6px 10px; background: none; border: 0; border-radius: 8px; color: var(--mute);
+  font-weight: 700; cursor: pointer; }
+.sell-cancel { align-self: flex-end; margin: -4px 0 0; }
+.sell-end:hover, .sell-cancel:hover { background: var(--soft); color: var(--ink); }
+.sell-note { margin: 0; font-size: 0.875rem; color: var(--mute); }
+.sell-err { margin: 0; font-size: 0.875rem; font-weight: 700; color: var(--error); }
+/* Settings: the duplicates, one row each with the photo, what it is, and where it stands. */
+.ebay-set .setting-row { flex-wrap: wrap; }
+.sell-dups { margin-top: 24px; }
+.sell-dups-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sell-dups-head h3 { margin: 0; }
+.sell-dups-head .btn { margin: 0; }
+.sell-list { margin: 12px 0 0; padding: 0; list-style: none; }
+.sell-list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: var(--rule); }
+.sell-list img, .sell-nopic { flex: none; width: 40px; aspect-ratio: 59 / 86; object-fit: contain; border-radius: 4px; background: var(--soft); }
+.sell-what { display: flex; flex-direction: column; min-width: 0; }
+.sell-what strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sell-what span { font-size: 0.875rem; color: var(--mute); }
+.sell-state { display: flex; flex-direction: column; align-items: flex-end; margin-left: auto; text-align: right; font-size: 0.875rem; }
+
+/* 3-frame tilt camera modal for multi-frame rarity pooling */
+.burst-modal { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px; background: rgba(17, 17, 17, 0.72); }
+.burst-card { display: flex; flex-direction: column; gap: 12px; width: min(440px, 100%); padding: 14px; background: var(--menu); border-radius: 20px; box-shadow: var(--shadow-pop); }
+.burst-stage { position: relative; overflow: hidden; border-radius: calc(var(--radius) - 4px); background: #111; aspect-ratio: 3 / 4; }
+.burst-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.burst-guide { position: absolute; inset: 8% 12%; border: 2px dashed rgba(255, 255, 255, 0.85); border-radius: 10px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.25); pointer-events: none; }
+.burst-status { margin: 0; font-size: 0.875rem; font-weight: 700; color: var(--mute); text-align: center; }
+.burst-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.burst-bar .btn { margin: 0; flex: 1 1 auto; }
+

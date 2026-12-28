@@ -1,0 +1,18 @@
+{
+  "arch": "rgb_se_crnn_v3_sgm",
+  "min_sure": -0.03,
+  "min_gap": 1.0,
+  "ultra_sure": -0.014,
+  "ultra_gap": 2.0,
+  "trained_on": "v9-ebay unfrozen fine-tuned with SVTRv2 training-only SGM (weight 0.5) on 7307 scans + 30000 synthetic + 9379 eBay + 1351 binder photos (sgmft-all, 1500 steps)",
+  "held_out_eval": {
+    "photos": 1309,
+    "standalone_right": 1276,
+    "fast_path_right": 1238,
+    "fast_path_wrong": 3,
+    "ultra_sure_right": 1219,
+    "ultra_sure_wrong": 0
+  },
+  "art_sure": -0.3,
+  "art_gap": 1.5
+}

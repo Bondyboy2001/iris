@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "iris",
+      "runtimeExecutable": "cargo",
+      "runtimeArgs": ["run", "--release", "--manifest-path", "rust/iris-server/Cargo.toml"],
+      "env": { "IRIS_DATA": "data", "IRIS_WEB": "web", "HOST": "127.0.0.1", "PORT": "8765" },
+      "port": 8765
+    }
+  ]
+}

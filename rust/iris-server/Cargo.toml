@@ -1,0 +1,50 @@
+[package]
+name = "iris-server"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+axum = "0.8"
+bytes = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal", "fs"] }
+rusqlite = { version = "0.44", features = ["bundled", "backup"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+parking_lot = "0.13"
+sha2 = "0.11"
+sha1 = "0.11"
+hex = "0.4"
+flate2 = "1"
+brotli = "9"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+regex = "1"
+reqwest = { version = "0.13", default-features = false, features = ["blocking", "form", "json", "multipart", "query", "rustls"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif"] }
+webp = "0.3"
+rand = "0.10"
+ndarray = "0.17"
+tempfile = "3"
+
+ort = { version = "2.0.0-rc.15", default-features = false, features = ["std", "ndarray", "load-dynamic"] }
+
+[profile.dev.package."*"]
+opt-level = 1
+debug = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+# Reuse compiled application code across NAS edits. Published builds keep release settings.
+[profile.nas]
+inherits = "release"
+lto = "off"
+incremental = true
+codegen-units = 64
+opt-level = 2
+strip = true
+
+[profile.nas.package."*"]
+opt-level = 2

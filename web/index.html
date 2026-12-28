@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9ecec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14151b" media="(prefers-color-scheme: dark)">
+  <title>Iris</title>
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app.css">
+  <!-- Every script up front, rather than finding out about the rest only after main.js arrives. -->
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/dom.js">
+  <link rel="modulepreload" href="js/collections.js">
+  <link rel="modulepreload" href="js/confirm.js">
+  <link rel="modulepreload" href="js/details.js">
+  <link rel="modulepreload" href="js/set.js">
+  <link rel="modulepreload" href="js/foil.js">
+  <link rel="modulepreload" href="js/suggest.js">
+  <link rel="modulepreload" href="js/rarities.js">
+  <link rel="modulepreload" href="js/add.js">
+  <link rel="modulepreload" href="js/settings.js">
+  <link rel="modulepreload" href="js/numbers.js">
+  <link rel="modulepreload" href="js/cards.js">
+  <link rel="modulepreload" href="js/ebay.js">
+  <link rel="modulepreload" href="js/local-scan.js">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <main id="app"></main>
+  <footer class="site-foot"><a class="guide-btn" href="#/rarities">Guide: Rarities</a><a class="guide-btn" href="#/settings" title="Settings (⌘,)">Settings</a></footer>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

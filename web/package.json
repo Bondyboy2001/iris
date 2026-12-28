@@ -1,0 +1,14 @@
+{
+  "name": "iris-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "gen": "openapi-typescript openapi.json -o js/api-types.d.ts",
+    "check": "bun node_modules/typescript/bin/tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0",
+    "typescript": "7.1.2"
+  }
+}

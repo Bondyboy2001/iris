@@ -1,0 +1,14 @@
+{
+  "hi_prob": 0.9681,
+  "lo_prob": 0.0353,
+  "temp": 0.66,
+  "trained_on": "5856 real -1E/-UE/-LE scans + 16000 synthetic multilingual crops + 2731 real eBay crops + 1189 real binder photos (EMA + independent band jitter + temperature calibration, real-share 0.20)",
+  "held_out_eval": {
+    "how": "5-fold card-name-grouped CV on the 1189 straightened binder fronts (out-of-fold temperature-calibrated probabilities)",
+    "photos": 1189,
+    "acc": 0.9882,
+    "fast_skip": 1134,
+    "fp": 0,
+    "fn": 0
+  }
+}

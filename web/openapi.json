@@ -1,0 +1,3795 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Iris",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/api/lookup": {
+   "get": {
+    "summary": "Lookup",
+    "operationId": "lookup_api_lookup_get",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Q"
+      }
+     },
+     {
+      "name": "list_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "List Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "anyOf": [
+          {
+           "$ref": "#/components/schemas/LookupOk"
+          },
+          {
+           "$ref": "#/components/schemas/LookupFail"
+          }
+         ],
+         "title": "Response Lookup Api Lookup Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/suggest": {
+   "get": {
+    "summary": "Suggest",
+    "operationId": "suggest_api_suggest_get",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Q"
+      }
+     },
+     {
+      "name": "list_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "List Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SuggestOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/set-codes": {
+   "get": {
+    "summary": "Set Codes",
+    "operationId": "set_codes_api_set_codes_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SetCodesOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/copies": {
+   "post": {
+    "summary": "Add Copy",
+    "operationId": "add_copy_api_copies_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CopyIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CopyAdded"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/custom-cards": {
+   "post": {
+    "summary": "Add Custom Card",
+    "operationId": "add_custom_card_api_custom_cards_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CustomCardIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CustomCardAdded"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/copies/remove": {
+   "post": {
+    "summary": "Remove One",
+    "description": "Takes out the newest copy of that rarity and deletes its photos.",
+    "operationId": "remove_one_api_copies_remove_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CopyIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CopyRemoved"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/copies/{copy_id}": {
+   "patch": {
+    "summary": "Edit Copy",
+    "description": "Corrects a copy's rarity or edition (a new edition moves it to that collection), or the card it is: moved\nthere with its photos, in the rarity asked for, else its own when that card comes in it, else the card's first.",
+    "operationId": "edit_copy_api_copies__copy_id__patch",
+    "parameters": [
+     {
+      "name": "copy_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Copy Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CopyEdit"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Copy"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/copies/{copy_id}/read-checked": {
+   "post": {
+    "summary": "Check Read",
+    "description": "Keeps a copy as it is after its photo read disagreed with it, taking it off Mismatches.",
+    "operationId": "check_read_api_copies__copy_id__read_checked_post",
+    "parameters": [
+     {
+      "name": "copy_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Copy Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OkOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/read-number": {
+   "post": {
+    "summary": "Read Number",
+    "description": "The card number on a photo of a card: {\"number\": a known number or None, \"read\": what was read when it\nmatched none, for typing over; \"rarities\": how likely the card is to be each rarity, when its card is listed in\nmore than one; \"edition\": \"first\" when the card's set was printed in both editions and the card says 1st\nEdition; \"edition_score\", how likely it is to be 1st Edition, for such a set when anything tells}.",
+    "operationId": "read_number_api_read_number_post",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NumberRead"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/read-name": {
+   "post": {
+    "summary": "Read Name",
+    "description": "The name on a photo of a Korean card: {\"name\": its English name or None, \"read\": the Korean as read, or\nNone}.",
+    "operationId": "read_name_api_read_name_post",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/NameRead"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/copies/photos": {
+   "get": {
+    "summary": "Copy Photos",
+    "description": "The card's copies; \"read\" on one is what its photo read differently from how it's saved, if anything.",
+    "operationId": "copy_photos_api_copies_photos_get",
+    "parameters": [
+     {
+      "name": "list_id",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "List Id"
+      }
+     },
+     {
+      "name": "number",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Number"
+      }
+     },
+     {
+      "name": "edition",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Edition"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CopyPhotosOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/ebay": {
+   "get": {
+    "summary": "Ebay Status",
+    "description": "Whether eBay selling is set up, its settings, and what's left to do.",
+    "operationId": "ebay_status_api_ebay_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EbayStatus"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/ebay/disconnect": {
+   "post": {
+    "summary": "Ebay Disconnect",
+    "operationId": "ebay_disconnect_api_ebay_disconnect_post",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EbayStatus"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/ebay/settings": {
+   "put": {
+    "summary": "Ebay Settings",
+    "operationId": "ebay_settings_api_ebay_settings_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EbaySettingsIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EbayStatus"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/ebay/options": {
+   "get": {
+    "summary": "Ebay Options",
+    "description": "Your business policies and shipping locations on eBay, to pick from in Settings.",
+    "operationId": "ebay_options_api_ebay_options_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EbayOptions"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/ebay/locations": {
+   "post": {
+    "summary": "Ebay Add Location",
+    "description": "Makes a shipping location on eBay from a postcode, and picks it.",
+    "operationId": "ebay_add_location_api_ebay_locations_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EbayLocationIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EbayStatus"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/ebay/duplicates": {
+   "get": {
+    "summary": "Ebay Duplicates",
+    "description": "Every spare copy, its price and whether it's ready to list, and the copies listed so far.",
+    "operationId": "ebay_duplicates_api_ebay_duplicates_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EbayDuplicatesOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/ebay/run": {
+   "post": {
+    "summary": "Ebay Run",
+    "description": "Lists the duplicates that are ready now, in the background.",
+    "operationId": "ebay_run_api_ebay_run_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EbayRunIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EbayStarted"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/copies/{copy_id}/ebay": {
+   "get": {
+    "summary": "Ebay Copy",
+    "description": "The copy's listing on eBay, if any, and the price Iris would list it at.",
+    "operationId": "ebay_copy_api_copies__copy_id__ebay_get",
+    "parameters": [
+     {
+      "name": "copy_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Copy Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EbayCopyOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Ebay List Copy",
+    "description": "Lists the copy on eBay now, at the price given or the one Iris suggests.",
+    "operationId": "ebay_list_copy_api_copies__copy_id__ebay_post",
+    "parameters": [
+     {
+      "name": "copy_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Copy Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EbayListIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EbayCopyOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "summary": "Ebay End Copy",
+    "description": "Takes the copy's eBay listing down.",
+    "operationId": "ebay_end_copy_api_copies__copy_id__ebay_delete",
+    "parameters": [
+     {
+      "name": "copy_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Copy Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EbayCopyOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/copies/{copy_id}/photos/{side}": {
+   "post": {
+    "summary": "Upload Copy Photo",
+    "operationId": "upload_copy_photo_api_copies__copy_id__photos__side__post",
+    "parameters": [
+     {
+      "name": "copy_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Copy Id"
+      }
+     },
+     {
+      "name": "side",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Side"
+      }
+     },
+     {
+      "name": "scan_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Scan Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PhotoUploaded"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "summary": "Delete Copy Photo",
+    "operationId": "delete_copy_photo_api_copies__copy_id__photos__side__delete",
+    "parameters": [
+     {
+      "name": "copy_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Copy Id"
+      }
+     },
+     {
+      "name": "side",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Side"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PhotoDeleted"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/binder": {
+   "get": {
+    "summary": "Binder",
+    "operationId": "binder_api_binder_get",
+    "parameters": [
+     {
+      "name": "empty",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Empty"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BinderBody"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/version": {
+   "get": {
+    "summary": "Deployed Version",
+    "description": "The page's version, so an open tab can tell a deploy has replaced it (and reload).",
+    "operationId": "deployed_version_api_version_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "text/plain": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/cards": {
+   "get": {
+    "summary": "Every Card",
+    "description": "Every card you have, once per collection and rarity, most recently added first, for the All cards page:\n\"count\", how many copies of it in that rarity; \"owned\", the card's copies in every rarity; \"read\", what a photo\nread of one of those copies says differently from how it's saved (for Mismatches), if anything.",
+    "operationId": "every_card_api_cards_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CardsBody"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/backup": {
+   "get": {
+    "summary": "Backup",
+    "description": "A backup made now, to download.",
+    "operationId": "backup_api_backup_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/backups": {
+   "get": {
+    "summary": "Saved Backups",
+    "operationId": "saved_backups_api_backups_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BackupsOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/backups/{name}": {
+   "get": {
+    "summary": "Download Saved",
+    "operationId": "download_saved_api_backups__name__get",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Name"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/backups/{name}/restore": {
+   "post": {
+    "summary": "Restore Saved",
+    "operationId": "restore_saved_api_backups__name__restore_post",
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Name"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RestoreOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/restore": {
+   "post": {
+    "summary": "Restore Upload",
+    "description": "Restores from a backup file sent as the request body.",
+    "operationId": "restore_upload_api_restore_post",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RestoreOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/lists/{list_id}": {
+   "get": {
+    "summary": "Get List",
+    "description": "One collection: the set's copies of one edition.",
+    "operationId": "get_list_api_lists__list_id__get",
+    "parameters": [
+     {
+      "name": "list_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "List Id"
+      }
+     },
+     {
+      "name": "edition",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "first",
+        "unlimited"
+       ],
+       "type": "string",
+       "default": "unlimited",
+       "title": "Edition"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ListBody"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/rarities": {
+   "get": {
+    "summary": "Rarities",
+    "operationId": "rarities_api_rarities_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RaritiesOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/img/{filename}": {
+   "get": {
+    "summary": "Image",
+    "operationId": "image_img__filename__get",
+    "parameters": [
+     {
+      "name": "filename",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Filename"
+      }
+     },
+     {
+      "name": "size",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "full",
+       "title": "Size"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/photos/{filename}": {
+   "get": {
+    "summary": "User Photo",
+    "operationId": "user_photo_photos__filename__get",
+    "parameters": [
+     {
+      "name": "filename",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Filename"
+      }
+     },
+     {
+      "name": "size",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Size"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "BackupRow": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "saved_at": {
+      "type": "string",
+      "title": "Saved At"
+     },
+     "size": {
+      "type": "integer",
+      "title": "Size"
+     },
+     "copies": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Copies"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "saved_at",
+     "size",
+     "copies"
+    ],
+    "title": "BackupRow"
+   },
+   "BackupsOut": {
+    "properties": {
+     "backups": {
+      "items": {
+       "$ref": "#/components/schemas/BackupRow"
+      },
+      "type": "array",
+      "title": "Backups"
+     }
+    },
+    "type": "object",
+    "required": [
+     "backups"
+    ],
+    "title": "BackupsOut"
+   },
+   "BinderBody": {
+    "properties": {
+     "languages": {
+      "items": {
+       "$ref": "#/components/schemas/BinderLanguage"
+      },
+      "type": "array",
+      "title": "Languages"
+     },
+     "recently_added": {
+      "items": {
+       "$ref": "#/components/schemas/RecentCard"
+      },
+      "type": "array",
+      "title": "Recently Added"
+     }
+    },
+    "type": "object",
+    "required": [
+     "languages",
+     "recently_added"
+    ],
+    "title": "BinderBody"
+   },
+   "BinderLanguage": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "editions": {
+      "type": "boolean",
+      "title": "Editions"
+     },
+     "lists": {
+      "items": {
+       "$ref": "#/components/schemas/BinderList"
+      },
+      "type": "array",
+      "title": "Lists"
+     }
+    },
+    "type": "object",
+    "required": [
+     "code",
+     "name",
+     "editions",
+     "lists"
+    ],
+    "title": "BinderLanguage"
+   },
+   "BinderList": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "edition": {
+      "type": "string",
+      "title": "Edition"
+     },
+     "set_code": {
+      "type": "string",
+      "title": "Set Code"
+     },
+     "set_name": {
+      "type": "string",
+      "title": "Set Name"
+     },
+     "region": {
+      "type": "string",
+      "title": "Region"
+     },
+     "collected": {
+      "type": "integer",
+      "title": "Collected"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "collected_shiny": {
+      "type": "integer",
+      "title": "Collected Shiny"
+     },
+     "total_shiny": {
+      "type": "integer",
+      "title": "Total Shiny"
+     },
+     "copies": {
+      "type": "integer",
+      "title": "Copies"
+     },
+     "show_region": {
+      "type": "boolean",
+      "title": "Show Region"
+     },
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "cover": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cover"
+     },
+     "has_editions": {
+      "type": "boolean",
+      "title": "Has Editions"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "edition",
+     "set_code",
+     "set_name",
+     "region",
+     "collected",
+     "total",
+     "collected_shiny",
+     "total_shiny",
+     "copies",
+     "show_region",
+     "code",
+     "cover",
+     "has_editions"
+    ],
+    "title": "BinderList",
+    "description": "A collection as the binder lists it."
+   },
+   "CardRow": {
+    "properties": {
+     "list_id": {
+      "type": "integer",
+      "title": "List Id"
+     },
+     "edition": {
+      "type": "string",
+      "title": "Edition"
+     },
+     "set_name": {
+      "type": "string",
+      "title": "Set Name"
+     },
+     "language": {
+      "type": "string",
+      "title": "Language"
+     },
+     "number": {
+      "type": "string",
+      "title": "Number"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "short": {
+      "type": "string",
+      "title": "Short"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "owned": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Owned"
+     },
+     "rarity": {
+      "type": "string",
+      "title": "Rarity"
+     },
+     "count": {
+      "type": "integer",
+      "title": "Count"
+     },
+     "has_photos": {
+      "type": "boolean",
+      "title": "Has Photos"
+     },
+     "on_ebay": {
+      "type": "boolean",
+      "title": "On Ebay"
+     },
+     "read": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/MismatchRead"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "image": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Image"
+     },
+     "front_photo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Front Photo"
+     },
+     "back_photo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Back Photo"
+     }
+    },
+    "type": "object",
+    "required": [
+     "list_id",
+     "edition",
+     "set_name",
+     "language",
+     "number",
+     "name",
+     "short",
+     "label",
+     "owned",
+     "rarity",
+     "count",
+     "has_photos",
+     "read",
+     "image"
+    ],
+    "title": "CardRow",
+    "description": "One entry of the All cards page: a card you have, in one rarity."
+   },
+   "CardsBody": {
+    "properties": {
+     "cards": {
+      "items": {
+       "$ref": "#/components/schemas/CardRow"
+      },
+      "type": "array",
+      "title": "Cards"
+     },
+     "rarity_names": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Rarity Names"
+     }
+    },
+    "type": "object",
+    "required": [
+     "cards"
+    ],
+    "title": "CardsBody"
+   },
+   "Copy": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "list_id": {
+      "type": "integer",
+      "title": "List Id"
+     },
+     "number": {
+      "type": "string",
+      "title": "Number"
+     },
+     "rarity": {
+      "type": "string",
+      "title": "Rarity"
+     },
+     "added_at": {
+      "type": "string",
+      "title": "Added At"
+     },
+     "edition": {
+      "type": "string",
+      "title": "Edition"
+     },
+     "front_photo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Front Photo"
+     },
+     "back_photo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Back Photo"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "list_id",
+     "number",
+     "rarity",
+     "added_at",
+     "edition",
+     "front_photo",
+     "back_photo"
+    ],
+    "title": "Copy",
+    "description": "One copy in full, as store.get_copy returns it."
+   },
+   "CopyAdded": {
+    "properties": {
+     "copy_id": {
+      "type": "integer",
+      "title": "Copy Id"
+     },
+     "owned": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Owned"
+     }
+    },
+    "type": "object",
+    "required": [
+     "copy_id",
+     "owned"
+    ],
+    "title": "CopyAdded"
+   },
+   "CopyEdit": {
+    "properties": {
+     "rarity": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rarity"
+     },
+     "edition": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "first",
+         "unlimited"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Edition"
+     },
+     "card": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Card"
+     },
+     "card_list_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Card List Id"
+     }
+    },
+    "type": "object",
+    "title": "CopyEdit"
+   },
+   "CopyIn": {
+    "properties": {
+     "list_id": {
+      "type": "integer",
+      "title": "List Id"
+     },
+     "number": {
+      "type": "string",
+      "title": "Number"
+     },
+     "rarity": {
+      "type": "string",
+      "title": "Rarity"
+     },
+     "edition": {
+      "type": "string",
+      "enum": [
+       "first",
+       "unlimited"
+      ],
+      "title": "Edition",
+      "default": "unlimited"
+     },
+     "copy_id": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Copy Id"
+     },
+     "guessed_rarity": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Guessed Rarity"
+     },
+     "guessed_edition": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "first",
+         "unlimited"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Guessed Edition"
+     },
+     "guessed_number": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Guessed Number"
+     }
+    },
+    "type": "object",
+    "required": [
+     "list_id",
+     "number",
+     "rarity"
+    ],
+    "title": "CopyIn"
+   },
+   "CopyPhotoRow": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "rarity": {
+      "type": "string",
+      "title": "Rarity"
+     },
+     "edition": {
+      "type": "string",
+      "title": "Edition"
+     },
+     "added_at": {
+      "type": "string",
+      "title": "Added At"
+     },
+     "front_photo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Front Photo"
+     },
+     "back_photo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Back Photo"
+     },
+     "read": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/MismatchRead"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "ebay": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/EbayListing"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "rarity",
+     "edition",
+     "added_at",
+     "front_photo",
+     "back_photo",
+     "read"
+    ],
+    "title": "CopyPhotoRow"
+   },
+   "CopyPhotosOut": {
+    "properties": {
+     "copies": {
+      "items": {
+       "$ref": "#/components/schemas/CopyPhotoRow"
+      },
+      "type": "array",
+      "title": "Copies"
+     }
+    },
+    "type": "object",
+    "required": [
+     "copies"
+    ],
+    "title": "CopyPhotosOut"
+   },
+   "CopyRemoved": {
+    "properties": {
+     "owned": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Owned"
+     },
+     "removed": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/CopyTakenOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "owned",
+     "removed"
+    ],
+    "title": "CopyRemoved"
+   },
+   "CopyTakenOut": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "list_id": {
+      "type": "integer",
+      "title": "List Id"
+     },
+     "number": {
+      "type": "string",
+      "title": "Number"
+     },
+     "rarity": {
+      "type": "string",
+      "title": "Rarity"
+     },
+     "added_at": {
+      "type": "string",
+      "title": "Added At"
+     },
+     "edition": {
+      "type": "string",
+      "title": "Edition"
+     },
+     "front_photo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Front Photo"
+     },
+     "back_photo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Back Photo"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "list_id",
+     "number",
+     "rarity",
+     "added_at",
+     "edition",
+     "front_photo",
+     "back_photo"
+    ],
+    "title": "CopyTakenOut",
+    "description": "The row /api/copies/remove answers as `removed` (its DELETE's RETURNING)."
+   },
+   "CustomCardAdded": {
+    "properties": {
+     "list_id": {
+      "type": "integer",
+      "title": "List Id"
+     },
+     "edition": {
+      "type": "string",
+      "title": "Edition"
+     },
+     "number": {
+      "type": "string",
+      "title": "Number"
+     },
+     "copy_id": {
+      "type": "integer",
+      "title": "Copy Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "list_id",
+     "edition",
+     "number",
+     "copy_id"
+    ],
+    "title": "CustomCardAdded"
+   },
+   "CustomCardIn": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "language": {
+      "type": "string",
+      "title": "Language",
+      "default": "ko"
+     },
+     "number": {
+      "type": "string",
+      "title": "Number",
+      "default": ""
+     },
+     "rarity": {
+      "type": "string",
+      "title": "Rarity",
+      "default": "UR"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "title": "CustomCardIn"
+   },
+   "EbayChoice": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name"
+    ],
+    "title": "EbayChoice"
+   },
+   "EbayCopyOut": {
+    "properties": {
+     "listing": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/EbayListing"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Price"
+     },
+     "price_source": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Price Source"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "currency": {
+      "type": "string",
+      "title": "Currency"
+     },
+     "ready": {
+      "type": "boolean",
+      "title": "Ready"
+     }
+    },
+    "type": "object",
+    "required": [
+     "listing",
+     "price",
+     "price_source",
+     "reason",
+     "currency",
+     "ready"
+    ],
+    "title": "EbayCopyOut"
+   },
+   "EbayDuplicate": {
+    "properties": {
+     "copy_id": {
+      "type": "integer",
+      "title": "Copy Id"
+     },
+     "list_id": {
+      "type": "integer",
+      "title": "List Id"
+     },
+     "number": {
+      "type": "string",
+      "title": "Number"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "rarity": {
+      "type": "string",
+      "title": "Rarity"
+     },
+     "edition": {
+      "type": "string",
+      "title": "Edition"
+     },
+     "photo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Photo"
+     },
+     "duplicate": {
+      "type": "boolean",
+      "title": "Duplicate"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     },
+     "price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Price"
+     },
+     "price_source": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Price Source"
+     },
+     "listing": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/EbayListing"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "copy_id",
+     "list_id",
+     "number",
+     "name",
+     "rarity",
+     "edition",
+     "photo",
+     "duplicate",
+     "reason",
+     "price",
+     "price_source",
+     "listing"
+    ],
+    "title": "EbayDuplicate"
+   },
+   "EbayDuplicatesOut": {
+    "properties": {
+     "duplicates": {
+      "items": {
+       "$ref": "#/components/schemas/EbayDuplicate"
+      },
+      "type": "array",
+      "title": "Duplicates"
+     },
+     "rarity_names": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Rarity Names"
+     }
+    },
+    "type": "object",
+    "required": [
+     "duplicates",
+     "rarity_names"
+    ],
+    "title": "EbayDuplicatesOut"
+   },
+   "EbayListIn": {
+    "properties": {
+     "price": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Price"
+     }
+    },
+    "type": "object",
+    "title": "EbayListIn"
+   },
+   "EbayListing": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "title": "Status"
+     },
+     "price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Price"
+     },
+     "currency": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Currency"
+     },
+     "listing_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Listing Id"
+     },
+     "url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Url"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "auto": {
+      "type": "boolean",
+      "title": "Auto"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "price",
+     "currency",
+     "listing_id",
+     "url",
+     "error",
+     "auto"
+    ],
+    "title": "EbayListing"
+   },
+   "EbayLocation": {
+    "properties": {
+     "key": {
+      "type": "string",
+      "title": "Key"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     }
+    },
+    "type": "object",
+    "required": [
+     "key",
+     "name"
+    ],
+    "title": "EbayLocation"
+   },
+   "EbayLocationIn": {
+    "properties": {
+     "postcode": {
+      "type": "string",
+      "title": "Postcode"
+     },
+     "country": {
+      "type": "string",
+      "title": "Country",
+      "default": "GB"
+     },
+     "city": {
+      "type": "string",
+      "title": "City",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "postcode"
+    ],
+    "title": "EbayLocationIn"
+   },
+   "EbayOptions": {
+    "properties": {
+     "fulfillment": {
+      "items": {
+       "$ref": "#/components/schemas/EbayChoice"
+      },
+      "type": "array",
+      "title": "Fulfillment"
+     },
+     "payment": {
+      "items": {
+       "$ref": "#/components/schemas/EbayChoice"
+      },
+      "type": "array",
+      "title": "Payment"
+     },
+     "returns": {
+      "items": {
+       "$ref": "#/components/schemas/EbayChoice"
+      },
+      "type": "array",
+      "title": "Returns"
+     },
+     "locations": {
+      "items": {
+       "$ref": "#/components/schemas/EbayLocation"
+      },
+      "type": "array",
+      "title": "Locations"
+     }
+    },
+    "type": "object",
+    "required": [
+     "fulfillment",
+     "payment",
+     "returns",
+     "locations"
+    ],
+    "title": "EbayOptions"
+   },
+   "EbayRun": {
+    "properties": {
+     "listed": {
+      "type": "integer",
+      "title": "Listed"
+     },
+     "failed": {
+      "type": "integer",
+      "title": "Failed"
+     },
+     "skipped": {
+      "type": "integer",
+      "title": "Skipped"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     },
+     "at": {
+      "type": "integer",
+      "title": "At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "listed",
+     "failed",
+     "skipped",
+     "message"
+    ],
+    "title": "EbayRun"
+   },
+   "EbayRunIn": {
+    "properties": {
+     "retry_failed": {
+      "type": "boolean",
+      "title": "Retry Failed",
+      "default": false
+     }
+    },
+    "type": "object",
+    "title": "EbayRunIn"
+   },
+   "EbaySettings": {
+    "properties": {
+     "auto": {
+      "type": "boolean",
+      "title": "Auto"
+     },
+     "fulfillment_policy_id": {
+      "type": "string",
+      "title": "Fulfillment Policy Id"
+     },
+     "payment_policy_id": {
+      "type": "string",
+      "title": "Payment Policy Id"
+     },
+     "return_policy_id": {
+      "type": "string",
+      "title": "Return Policy Id"
+     },
+     "location_key": {
+      "type": "string",
+      "title": "Location Key"
+     },
+     "price_plain": {
+      "type": "number",
+      "title": "Price Plain"
+     },
+     "price_shiny": {
+      "type": "number",
+      "title": "Price Shiny"
+     },
+     "min_price": {
+      "type": "number",
+      "title": "Min Price"
+     },
+     "market_price": {
+      "type": "boolean",
+      "title": "Market Price"
+     },
+     "max_per_run": {
+      "type": "integer",
+      "title": "Max Per Run"
+     }
+    },
+    "type": "object",
+    "required": [
+     "auto",
+     "fulfillment_policy_id",
+     "payment_policy_id",
+     "return_policy_id",
+     "location_key",
+     "price_plain",
+     "price_shiny",
+     "min_price",
+     "market_price",
+     "max_per_run"
+    ],
+    "title": "EbaySettings"
+   },
+   "EbaySettingsIn": {
+    "properties": {
+     "auto": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Auto"
+     },
+     "fulfillment_policy_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fulfillment Policy Id"
+     },
+     "payment_policy_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Payment Policy Id"
+     },
+     "return_policy_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Return Policy Id"
+     },
+     "location_key": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Location Key"
+     },
+     "price_plain": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Price Plain"
+     },
+     "price_shiny": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Price Shiny"
+     },
+     "min_price": {
+      "anyOf": [
+       {
+        "type": "number",
+        "exclusiveMinimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Min Price"
+     },
+     "market_price": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Market Price"
+     },
+     "max_per_run": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 100.0,
+        "minimum": 1.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Per Run"
+     }
+    },
+    "type": "object",
+    "title": "EbaySettingsIn"
+   },
+   "EbayStarted": {
+    "properties": {
+     "started": {
+      "type": "boolean",
+      "title": "Started"
+     }
+    },
+    "type": "object",
+    "required": [
+     "started"
+    ],
+    "title": "EbayStarted"
+   },
+   "EbayStatus": {
+    "properties": {
+     "connect_error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Connect Error"
+     },
+     "configured": {
+      "type": "boolean",
+      "title": "Configured"
+     },
+     "missing_env": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Missing Env"
+     },
+     "connected": {
+      "type": "boolean",
+      "title": "Connected"
+     },
+     "sandbox": {
+      "type": "boolean",
+      "title": "Sandbox"
+     },
+     "marketplace": {
+      "type": "string",
+      "title": "Marketplace"
+     },
+     "currency": {
+      "type": "string",
+      "title": "Currency"
+     },
+     "settings": {
+      "$ref": "#/components/schemas/EbaySettings"
+     },
+     "todo": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Todo"
+     },
+     "running": {
+      "type": "boolean",
+      "title": "Running"
+     },
+     "last_run": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/EbayRun"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "connect_error",
+     "configured",
+     "missing_env",
+     "connected",
+     "sandbox",
+     "marketplace",
+     "currency",
+     "settings",
+     "todo",
+     "running",
+     "last_run"
+    ],
+    "title": "EbayStatus"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "LastAdded": {
+    "properties": {
+     "list_id": {
+      "type": "integer",
+      "title": "List Id"
+     },
+     "number": {
+      "type": "string",
+      "title": "Number"
+     },
+     "rarity": {
+      "type": "string",
+      "title": "Rarity"
+     },
+     "edition": {
+      "type": "string",
+      "title": "Edition"
+     },
+     "added_at": {
+      "type": "string",
+      "title": "Added At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "list_id",
+     "number",
+     "rarity",
+     "edition",
+     "added_at"
+    ],
+    "title": "LastAdded"
+   },
+   "ListBody": {
+    "properties": {
+     "list": {
+      "$ref": "#/components/schemas/ListPageList"
+     },
+     "pockets": {
+      "items": {
+       "$ref": "#/components/schemas/Pocket"
+      },
+      "type": "array",
+      "title": "Pockets"
+     },
+     "rarity_names": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Rarity Names"
+     },
+     "shiny_rarities": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Shiny Rarities"
+     },
+     "all_rarities": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "All Rarities"
+     },
+     "last_added": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/LastAdded"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "progress": {
+      "$ref": "#/components/schemas/Progress"
+     },
+     "pictures_pending": {
+      "type": "integer",
+      "title": "Pictures Pending"
+     }
+    },
+    "type": "object",
+    "required": [
+     "list",
+     "pockets",
+     "rarity_names",
+     "shiny_rarities",
+     "all_rarities",
+     "last_added",
+     "progress",
+     "pictures_pending"
+    ],
+    "title": "ListBody",
+    "description": "One collection's page (/api/lists/<id>)."
+   },
+   "ListPageList": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "set_code": {
+      "type": "string",
+      "title": "Set Code"
+     },
+     "region": {
+      "type": "string",
+      "title": "Region"
+     },
+     "language": {
+      "type": "string",
+      "title": "Language"
+     },
+     "set_name": {
+      "type": "string",
+      "title": "Set Name"
+     },
+     "page_title": {
+      "type": "string",
+      "title": "Page Title"
+     },
+     "fetched_at": {
+      "type": "string",
+      "title": "Fetched At"
+     },
+     "printings": {
+      "type": "string",
+      "title": "Printings"
+     },
+     "has_editions": {
+      "type": "boolean",
+      "title": "Has Editions"
+     },
+     "edition_marked": {
+      "type": "boolean",
+      "title": "Edition Marked"
+     },
+     "default_edition": {
+      "type": "string",
+      "title": "Default Edition"
+     },
+     "language_name": {
+      "type": "string",
+      "title": "Language Name"
+     },
+     "edition": {
+      "type": "string",
+      "title": "Edition"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "set_code",
+     "region",
+     "language",
+     "set_name",
+     "page_title",
+     "fetched_at",
+     "printings",
+     "has_editions",
+     "edition_marked",
+     "default_edition",
+     "language_name",
+     "edition"
+    ],
+    "title": "ListPageList"
+   },
+   "LookupCard": {
+    "properties": {
+     "number": {
+      "type": "string",
+      "title": "Number"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "local_name": {
+      "type": "string",
+      "title": "Local Name"
+     },
+     "card_title": {
+      "type": "string",
+      "title": "Card Title"
+     },
+     "image": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Image"
+     },
+     "rarities": {
+      "items": {
+       "$ref": "#/components/schemas/RarityOfCard"
+      },
+      "type": "array",
+      "title": "Rarities"
+     },
+     "owned": {
+      "additionalProperties": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "object",
+      "title": "Owned"
+     }
+    },
+    "type": "object",
+    "required": [
+     "number",
+     "name",
+     "local_name",
+     "card_title",
+     "image",
+     "rarities",
+     "owned"
+    ],
+    "title": "LookupCard"
+   },
+   "LookupFail": {
+    "properties": {
+     "ok": {
+      "type": "boolean",
+      "const": false,
+      "title": "Ok"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ok",
+     "message"
+    ],
+    "title": "LookupFail"
+   },
+   "LookupList": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "set_code": {
+      "type": "string",
+      "title": "Set Code"
+     },
+     "region": {
+      "type": "string",
+      "title": "Region"
+     },
+     "language": {
+      "type": "string",
+      "title": "Language"
+     },
+     "set_name": {
+      "type": "string",
+      "title": "Set Name"
+     },
+     "page_title": {
+      "type": "string",
+      "title": "Page Title"
+     },
+     "fetched_at": {
+      "type": "string",
+      "title": "Fetched At"
+     },
+     "printings": {
+      "type": "string",
+      "title": "Printings"
+     },
+     "has_editions": {
+      "type": "boolean",
+      "title": "Has Editions"
+     },
+     "edition_marked": {
+      "type": "boolean",
+      "title": "Edition Marked"
+     },
+     "default_edition": {
+      "type": "string",
+      "title": "Default Edition"
+     },
+     "editions": {
+      "items": {},
+      "type": "array",
+      "title": "Editions"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "set_code",
+     "region",
+     "language",
+     "set_name",
+     "page_title",
+     "fetched_at",
+     "printings",
+     "has_editions",
+     "edition_marked",
+     "default_edition",
+     "editions"
+    ],
+    "title": "LookupList",
+    "description": "The set a looked-up card is in (with the editions it was printed in, when both exist)."
+   },
+   "LookupOk": {
+    "properties": {
+     "ok": {
+      "type": "boolean",
+      "const": true,
+      "title": "Ok"
+     },
+     "list": {
+      "$ref": "#/components/schemas/LookupList"
+     },
+     "card": {
+      "$ref": "#/components/schemas/LookupCard"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ok",
+     "list",
+     "card"
+    ],
+    "title": "LookupOk"
+   },
+   "MismatchRead": {
+    "properties": {
+     "number": {
+      "type": "string",
+      "title": "Number"
+     },
+     "rarity": {
+      "type": "string",
+      "title": "Rarity"
+     },
+     "edition": {
+      "type": "string",
+      "title": "Edition"
+     },
+     "photo": {
+      "type": "string",
+      "title": "Photo"
+     },
+     "guess": {
+      "type": "string",
+      "title": "Guess"
+     }
+    },
+    "type": "object",
+    "title": "MismatchRead",
+    "description": "What a copy's photo read differently from how it's saved (only the keys that differ)."
+   },
+   "NameRead": {
+    "properties": {
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "read": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Read"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "read"
+    ],
+    "title": "NameRead",
+    "description": "The name on a photo of a Korean card."
+   },
+   "NumberRead": {
+    "properties": {
+     "number": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Number"
+     },
+     "read": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Read"
+     },
+     "rarities": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "type": "number"
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rarities"
+     },
+     "edition": {
+      "type": "string",
+      "title": "Edition"
+     },
+     "edition_score": {
+      "type": "number",
+      "title": "Edition Score"
+     }
+    },
+    "type": "object",
+    "required": [
+     "number",
+     "read"
+    ],
+    "title": "NumberRead",
+    "description": "The number on a photo of a card (`CardReader.read`)."
+   },
+   "OkOut": {
+    "properties": {
+     "ok": {
+      "type": "boolean",
+      "title": "Ok"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ok"
+    ],
+    "title": "OkOut"
+   },
+   "PhotoDeleted": {
+    "properties": {
+     "copy_id": {
+      "type": "integer",
+      "title": "Copy Id"
+     },
+     "side": {
+      "type": "string",
+      "title": "Side"
+     }
+    },
+    "type": "object",
+    "required": [
+     "copy_id",
+     "side"
+    ],
+    "title": "PhotoDeleted"
+   },
+   "PhotoUploaded": {
+    "properties": {
+     "copy_id": {
+      "type": "integer",
+      "title": "Copy Id"
+     },
+     "side": {
+      "type": "string",
+      "title": "Side"
+     },
+     "filename": {
+      "type": "string",
+      "title": "Filename"
+     }
+    },
+    "type": "object",
+    "required": [
+     "copy_id",
+     "side",
+     "filename"
+    ],
+    "title": "PhotoUploaded"
+   },
+   "Pocket": {
+    "properties": {
+     "number": {
+      "type": "string",
+      "title": "Number"
+     },
+     "short": {
+      "type": "string",
+      "title": "Short"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "owned": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Owned"
+     },
+     "rarity": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rarity"
+     },
+     "rarities": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Rarities"
+     },
+     "plain": {
+      "type": "boolean",
+      "title": "Plain"
+     },
+     "image": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Image"
+     },
+     "front_photo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Front Photo"
+     },
+     "back_photo": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Back Photo"
+     }
+    },
+    "type": "object",
+    "required": [
+     "number",
+     "short",
+     "label",
+     "name",
+     "owned",
+     "rarity",
+     "rarities",
+     "plain",
+     "image"
+    ],
+    "title": "Pocket",
+    "description": "One card's place in a set page."
+   },
+   "Progress": {
+    "properties": {
+     "collected": {
+      "type": "integer",
+      "title": "Collected"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "collected_shiny": {
+      "type": "integer",
+      "title": "Collected Shiny"
+     },
+     "total_shiny": {
+      "type": "integer",
+      "title": "Total Shiny"
+     }
+    },
+    "type": "object",
+    "required": [
+     "collected",
+     "total",
+     "collected_shiny",
+     "total_shiny"
+    ],
+    "title": "Progress"
+   },
+   "RaritiesOut": {
+    "properties": {
+     "rarities": {
+      "items": {
+       "$ref": "#/components/schemas/RarityRow"
+      },
+      "type": "array",
+      "title": "Rarities"
+     }
+    },
+    "type": "object",
+    "required": [
+     "rarities"
+    ],
+    "title": "RaritiesOut"
+   },
+   "RarityExample": {
+    "properties": {
+     "image": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Image"
+     },
+     "name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "number": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Number"
+     }
+    },
+    "type": "object",
+    "required": [
+     "image",
+     "name",
+     "number"
+    ],
+    "title": "RarityExample"
+   },
+   "RarityOfCard": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "hint": {
+      "type": "string",
+      "title": "Hint"
+     },
+     "image": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Image"
+     },
+     "image_first": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Image First"
+     },
+     "plain": {
+      "type": "boolean",
+      "title": "Plain"
+     }
+    },
+    "type": "object",
+    "required": [
+     "code",
+     "name",
+     "hint",
+     "image",
+     "image_first",
+     "plain"
+    ],
+    "title": "RarityOfCard"
+   },
+   "RarityRow": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "hint": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hint"
+     },
+     "examples": {
+      "items": {
+       "$ref": "#/components/schemas/RarityExample"
+      },
+      "type": "array",
+      "title": "Examples"
+     },
+     "yours": {
+      "type": "boolean",
+      "title": "Yours"
+     }
+    },
+    "type": "object",
+    "required": [
+     "code",
+     "name",
+     "hint",
+     "examples",
+     "yours"
+    ],
+    "title": "RarityRow"
+   },
+   "RecentCard": {
+    "properties": {
+     "list_id": {
+      "type": "integer",
+      "title": "List Id"
+     },
+     "number": {
+      "type": "string",
+      "title": "Number"
+     },
+     "rarity": {
+      "type": "string",
+      "title": "Rarity"
+     },
+     "edition": {
+      "type": "string",
+      "title": "Edition"
+     },
+     "added_at": {
+      "type": "string",
+      "title": "Added At"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "short": {
+      "type": "string",
+      "title": "Short"
+     },
+     "label": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Label"
+     },
+     "set_name": {
+      "type": "string",
+      "title": "Set Name"
+     },
+     "image": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Image"
+     }
+    },
+    "type": "object",
+    "required": [
+     "list_id",
+     "number",
+     "rarity",
+     "edition",
+     "added_at",
+     "name",
+     "short",
+     "label",
+     "set_name",
+     "image"
+    ],
+    "title": "RecentCard"
+   },
+   "RestoreOut": {
+    "properties": {
+     "copies": {
+      "type": "integer",
+      "title": "Copies"
+     }
+    },
+    "type": "object",
+    "required": [
+     "copies"
+    ],
+    "title": "RestoreOut"
+   },
+   "SetCodesOut": {
+    "properties": {
+     "codes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Codes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "codes"
+    ],
+    "title": "SetCodesOut"
+   },
+   "SuggestOut": {
+    "properties": {
+     "suggestions": {
+      "items": {
+       "$ref": "#/components/schemas/Suggestion"
+      },
+      "type": "array",
+      "title": "Suggestions"
+     }
+    },
+    "type": "object",
+    "required": [
+     "suggestions"
+    ],
+    "title": "SuggestOut"
+   },
+   "Suggestion": {
+    "properties": {
+     "list_id": {
+      "type": "integer",
+      "title": "List Id"
+     },
+     "number": {
+      "type": "string",
+      "title": "Number"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "set_name": {
+      "type": "string",
+      "title": "Set Name"
+     },
+     "region": {
+      "type": "string",
+      "title": "Region"
+     },
+     "image": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Image"
+     },
+     "rarities": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Rarities"
+     },
+     "owned": {
+      "type": "integer",
+      "title": "Owned"
+     }
+    },
+    "type": "object",
+    "required": [
+     "list_id",
+     "number",
+     "name",
+     "set_name",
+     "region",
+     "image",
+     "rarities",
+     "owned"
+    ],
+    "title": "Suggestion"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  }
+ }
+}

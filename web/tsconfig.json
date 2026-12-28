@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "allowJs": true,
+    "checkJs": true,
+    "strict": false,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "moduleDetection": "force"
+  },
+  "include": [
+    "js/**/*.js",
+    "js/**/*.d.ts"
+  ],
+  "comment": "checkJs without strict: js/api.js carries the generated API types; what breaks against them still errors. strictNullChecks/noImplicitAny mostly report inference noise on unannotated legacy JS \u2014 a later ratchet, not this change."
+}

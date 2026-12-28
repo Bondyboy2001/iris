@@ -1,0 +1,9 @@
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+target/
+rust/iris-server/dist/
+data/
+deploy.env

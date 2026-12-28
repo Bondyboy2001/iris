@@ -1,0 +1,34 @@
+# Iris on the NAS, deployed from the Mac with ./deploy.sh.
+#   Reached at the address in deploy.env (tailnet only: bound to the NAS's localhost, served over HTTPS by the tailscale container)
+name: iris
+
+services:
+  iris:
+    build: ./image
+    image: iris:latest
+    container_name: iris
+    user: "1000:10"
+    init: true
+    environment:
+      - TZ=Europe/London
+      - MALLOC_ARENA_MAX=2
+      - MALLOC_TRIM_THRESHOLD_=131072
+    mem_limit: 1536m
+    volumes:
+      # The collection, saved set lists and pictures. Backing up is copying this folder.
+      - /mnt/ssd/iris/data:/data
+      # Server binary, bundled web assets, and models are synced by deploy.sh so deploys never rebuild the image.
+      - /mnt/ssd/iris/bin:/srv/bin:ro
+      - /mnt/ssd/iris/app/web:/srv/web:ro
+      - /mnt/ssd/iris/models:/srv/models:ro
+    ports:
+      - "127.0.0.1:42505:8080"
+    restart: unless-stopped
+    # The default weight, as Rose and Lilac: Jellyfin alone has more, so playback goes first when the NAS is busy
+    # (2026-11-29; was twice the default).
+    cpu_shares: 1024
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
