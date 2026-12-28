@@ -60,6 +60,14 @@ cd rust/iris-scan && cargo run --release --example eval -- ~/iris-train/live ../
 `models/cardcrop-web.onnx` is a small copy of `cardcrop.onnx` for the browser. After retraining the full model, make a
 new one with `tools/train_crop_web.py`.
 
+## Offline OCR evaluation
+
+Run `sh rust/build-ctc.sh` or `./check.sh` to build the local CTC decoder on macOS or Linux.
+Run `uv run python tools/bench_ctc.py` for parity checks and timings. The Python reader uses
+the server's Rust beam search and candidate scorer for contiguous float32 input. It keeps
+the Python path for ambiguous beam cutoffs, large prefix sets and unavailable or stale builds.
+The library lives in the local Cargo target directory. Rebuild it after changing the decoder.
+
 ## Selling duplicates on eBay
 
 Iris can list your spare copies on eBay with your own photos: automatically every few hours, or one copy at a time
@@ -107,11 +115,3 @@ binary natively on the Mac with `cargo-zigbuild`. The NAS rebuilds the image onl
 ## License
 
 MIT, see `LICENSE`.
-
-### Offline OCR evaluation
-
-Run `sh rust/build-ctc.sh` or `./check.sh` to build the local CTC decoder on macOS or Linux.
-Run `uv run python tools/bench_ctc.py` for parity checks and timings. The Python reader uses
-the server's Rust beam search and candidate scorer for contiguous float32 input. It keeps
-the Python path for ambiguous beam cutoffs, large prefix sets and unavailable or stale builds.
-The library lives in the local Cargo target directory. Rebuild it after changing the decoder.
